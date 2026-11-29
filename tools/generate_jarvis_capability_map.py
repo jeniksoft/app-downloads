@@ -428,6 +428,7 @@ placený spouštěč ani síťové volání; změna se publikuje běžným chrá
 def render_readme_section_en(snapshot: dict[str, Any]) -> str:
     counts = snapshot["status_counts"]
     live = "live scenario inventory" if snapshot["live_inventory_used"] else "documented baseline"
+    source_revision = snapshot["source_revision"] if snapshot["source_revision"] == "documented-baseline" else snapshot["source_revision"][:16]
     rows = "\n".join(
         f"| {status.replace('_', ' ').title()} | {counts[status]} |"
         for status in STATUS_ORDER
@@ -441,7 +442,7 @@ This is a dependency graph of capabilities, not a list of scenario ranges.
 Each node shows implementation state, QA state and associated scenario
 coverage; arrows point from prerequisites to dependent capabilities.
 
-**Snapshot:** {live} · source revision `{snapshot["source_revision"][:16]}` ·
+**Snapshot:** {live} · source revision `{source_revision}` ·
 {snapshot["node_count"]} capability nodes
 
 | State | Nodes |
@@ -503,30 +504,30 @@ def main(argv: list[str] | None = None) -> int:
     status_path = root / "apps/jarvis/capability-status.json"
     svg_path = root / "apps/jarvis/visuals/capability-map.svg"
     svg_en_path = root / "apps/jarvis/visuals/capability-map.en.svg"
-    readme_path = root / "apps/jarvis/README.md"
-    readme_en_path = root / "apps/jarvis/README.en.md"
+    readme_cs_path = root / "apps/jarvis/README.cs.md"
+    readme_en_path = root / "apps/jarvis/README.md"
     status_text = json.dumps(snapshot, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     svg_text = render_svg(definition, snapshot, "cs")
     svg_en_text = render_svg(definition, snapshot, "en")
     current_status = status_path.read_text(encoding="utf-8") if status_path.exists() else None
     current_svg = svg_path.read_text(encoding="utf-8") if svg_path.exists() else None
     current_svg_en = svg_en_path.read_text(encoding="utf-8") if svg_en_path.exists() else None
-    current_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    current_readme_cs = readme_cs_path.read_text(encoding="utf-8") if readme_cs_path.exists() else ""
     current_readme_en = readme_en_path.read_text(encoding="utf-8") if readme_en_path.exists() else ""
     section = render_readme_section(snapshot)
     section_en = render_readme_section_en(snapshot)
     pattern = re.compile(r"<!-- JARVIS_CAPABILITY_MAP_BEGIN -->.*?<!-- JARVIS_CAPABILITY_MAP_END -->", re.S)
-    expected_readme = pattern.sub(lambda _match: section, current_readme) if pattern.search(current_readme) else current_readme
+    expected_readme_cs = pattern.sub(lambda _match: section, current_readme_cs) if pattern.search(current_readme_cs) else current_readme_cs
     expected_readme_en = pattern.sub(lambda _match: section_en, current_readme_en) if pattern.search(current_readme_en) else current_readme_en
     if args.check:
-        if current_status != status_text or current_svg != svg_text or current_svg_en != svg_en_text or (pattern.search(current_readme) and expected_readme != current_readme) or (pattern.search(current_readme_en) and expected_readme_en != current_readme_en):
+        if current_status != status_text or current_svg != svg_text or current_svg_en != svg_en_text or (pattern.search(current_readme_cs) and expected_readme_cs != current_readme_cs) or (pattern.search(current_readme_en) and expected_readme_en != current_readme_en):
             return 1
         return 0
     write_json(status_path, snapshot)
     svg_path.parent.mkdir(parents=True, exist_ok=True)
     svg_path.write_text(svg_text, encoding="utf-8")
     svg_en_path.write_text(svg_en_text, encoding="utf-8")
-    update_readme(readme_path, section)
+    update_readme(readme_cs_path, section)
     update_readme(readme_en_path, section_en)
     return 0
 
