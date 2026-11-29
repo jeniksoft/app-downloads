@@ -13,8 +13,8 @@
 <text x="44" y="112" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" letter-spacing="1.4">MAPA STAVŮ SCÉNÁŘŮ</text>
 <text x="44" y="144" fill="#93a9ce" font-family="Segoe UI,Arial,sans-serif" font-size="14">LIVE SCENARIO INVENTORY · 4cef17d677e65af4</text>
 <text x="1660" y="68" text-anchor="end" fill="#d9e7ff" font-family="Segoe UI,Arial,sans-serif" font-size="17">640 SCÉNÁŘŮ</text>
-<text x="1660" y="96" text-anchor="end" fill="#35f2b4" font-family="Segoe UI,Arial,sans-serif" font-size="17">104 HOTOVO</text>
-<text x="1660" y="122" text-anchor="end" fill="#a9c8ff" font-family="Segoe UI,Arial,sans-serif" font-size="15">DALŠÍ: F95</text>
+<text x="1660" y="96" text-anchor="end" fill="#35f2b4" font-family="Segoe UI,Arial,sans-serif" font-size="17">105 HOTOVO</text>
+<text x="1660" y="122" text-anchor="end" fill="#a9c8ff" font-family="Segoe UI,Arial,sans-serif" font-size="15">DALŠÍ: F96</text>
 <line x1="44" y1="164" x2="1660" y2="164" stroke="#4676bd" stroke-opacity=".5"/>
 <g id="block-F00-F09">
 <rect x="44" y="188" width="188" height="112" rx="12" fill="url(#panel)" stroke="#35f2b4" stroke-opacity=".8"/>
@@ -334,7 +334,7 @@
 <g id="block-F90-F99">
 <rect x="248" y="316" width="188" height="112" rx="12" fill="url(#panel)" stroke="#31568f" stroke-opacity=".8"/>
 <text x="262" y="341" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">F90-F99</text>
-<text x="422" y="341" text-anchor="end" fill="#31568f" font-family="Consolas,monospace" font-size="13">5/10</text>
+<text x="422" y="341" text-anchor="end" fill="#31568f" font-family="Consolas,monospace" font-size="13">6/10</text>
 <g><title>F90 — HOTOVO / PASS</title>
 <rect x="262" y="355" width="24" height="20" rx="5" fill="#35f2b4" fill-opacity=".17" stroke="#35f2b4" stroke-opacity=".82"/>
 <text x="274" y="369" text-anchor="middle" fill="#35f2b4" font-family="Consolas,monospace" font-size="10" font-weight="700">90</text></g>
@@ -350,9 +350,9 @@
 <g><title>F94 — HOTOVO / PASS</title>
 <rect x="386" y="355" width="24" height="20" rx="5" fill="#35f2b4" fill-opacity=".17" stroke="#35f2b4" stroke-opacity=".82"/>
 <text x="398" y="369" text-anchor="middle" fill="#35f2b4" font-family="Consolas,monospace" font-size="10" font-weight="700">94</text></g>
-<g><title>F95 — NEPROBĚHNUTO</title>
-<rect x="262" y="384" width="24" height="20" rx="5" fill="#6ca8ff" fill-opacity=".17" stroke="#6ca8ff" stroke-opacity=".82"/>
-<text x="274" y="398" text-anchor="middle" fill="#6ca8ff" font-family="Consolas,monospace" font-size="10" font-weight="700">95</text></g>
+<g><title>F95 — HOTOVO / PASS</title>
+<rect x="262" y="384" width="24" height="20" rx="5" fill="#35f2b4" fill-opacity=".17" stroke="#35f2b4" stroke-opacity=".82"/>
+<text x="274" y="398" text-anchor="middle" fill="#35f2b4" font-family="Consolas,monospace" font-size="10" font-weight="700">95</text></g>
 <g><title>F96 — NEPROBĚHNUTO</title>
 <rect x="293" y="384" width="24" height="20" rx="5" fill="#6ca8ff" fill-opacity=".17" stroke="#6ca8ff" stroke-opacity=".82"/>
 <text x="305" y="398" text-anchor="middle" fill="#6ca8ff" font-family="Consolas,monospace" font-size="10" font-weight="700">96</text></g>
