@@ -31,7 +31,7 @@ class CapabilityMapGeneratorTests(unittest.TestCase):
                 json.dumps({
                     "source_revision": "live-revision",
                     "scenarios": [
-                        {"id": f"F{number}", "block": "F00-F09", "status": "PASS"}
+                        {"id": f"F{number:02d}", "block": "F00-F09", "status": "PASS"}
                         for number in range(10)
                     ] + [
                         {"id": f"F{number}", "block": "F10-F19", "status": "NOT_RUN"}
