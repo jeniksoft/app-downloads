@@ -73,9 +73,16 @@ def expand_selector(selector: str) -> set[str]:
     selector = selector.upper().strip()
     match = RANGE_RE.fullmatch(selector)
     if match:
-        start, end = (int(value) for value in match.groups())
+        start_text, end_text = match.groups()
+        start, end = int(start_text), int(end_text)
         if end < start:
             raise ValueError(f"Neplatný rozsah: {selector}")
+        # Scenario IDs F00–F09 keep their zero padding in the canonical
+        # ledger. Preserve that padding when the range starts with it, while
+        # leaving mixed ranges such as F5–F14 unpadded.
+        padding = len(start_text) if len(start_text) > len(str(start)) else 0
+        if padding:
+            return {f"F{number:0{padding}d}" for number in range(start, end + 1)}
         return {f"F{number}" for number in range(start, end + 1)}
     if ID_RE.fullmatch(selector):
         return {selector}
