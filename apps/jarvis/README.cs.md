@@ -56,14 +56,14 @@ Mapa je graf schopností a závislostí, ne seznam intervalů scénářů. Každ
 ukazuje implementační stav, QA stav a počet přidružených scénářů; šipky vedou od
 nutných předpokladů k navazující schopnosti.
 
-**Snímek:** doloženého výchozího stavu · zdrojová revize `dokumentovaný-výchozí-stav` ·
+**Snímek:** živého seznamu stavů scénářů · zdrojová revize `471a74f543a566b7` ·
 12 uzlů schopností
 
 | Stav | Uzly |
 | --- | ---: |
-| Ověřeno | 1 |
-| Testuje se | 4 |
-| Neotestováno | 6 |
+| Ověřeno | 2 |
+| Testuje se | 5 |
+| Neotestováno | 4 |
 | Neimplementováno | 1 |
 
 `TESTED` znamená PASS podložený důkazy, nikoli přijetí vydání. `TESTING` je

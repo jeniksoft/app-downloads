@@ -65,14 +65,14 @@ This is a dependency graph of capabilities, not a list of scenario ranges.
 Each node shows implementation state, QA state and associated scenario
 coverage; arrows point from prerequisites to dependent capabilities.
 
-**Snapshot:** documented baseline · source revision `documented-baseline` ·
+**Snapshot:** live scenario inventory · source revision `471a74f543a566b7` ·
 12 capability nodes
 
 | State | Nodes |
 | --- | ---: |
-| Tested | 1 |
-| Testing | 4 |
-| Not Tested | 6 |
+| Tested | 2 |
+| Testing | 5 |
+| Not Tested | 4 |
 | Not Implemented | 1 |
 
 `TESTED` means evidence-bound PASS, not release acceptance. `TESTING` means
