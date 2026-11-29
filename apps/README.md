@@ -1,27 +1,36 @@
-# Aplikace
+# Applications
 
-Každá aplikace má vlastní složku:
+Each application has its own directory:
 
 ```text
 apps/<app-id>/
 ```
 
-Složka aplikace obsahuje veřejný setup nebo SDK balík, popis, návod k použití a případné poznámky k verzi. Produktové zdrojové kódy ani LLM/model weights sem nepatří; výjimkou mohou být explicitně označené ukázkové zdroje uvnitř SDK balíku.
+An application directory contains a public setup or SDK package, a description, usage instructions and any relevant release notes. Product source code and LLM/model weights do not belong here; explicitly marked example sources inside an SDK package are the only possible exception.
 
-## Ke Stažení
+## Language
 
-| Aplikace | Verze | Setup / Balík | Dokumentace | SHA-256 |
+GitHub does not choose a README based on the operating-system or browser language. This directory uses English as the default and provides a complete Czech index.
+
+| Scope | English (default) | Čeština |
+| --- | --- | --- |
+| Applications index | This page | [Český index](README.cs.md) |
+| Jarvis | [English default](jarvis/README.md) | [Český report](jarvis/README.cs.md) |
+
+## Downloads
+
+| Application | Version | Setup / Package | Documentation | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Codex VeraCrypt Startup Mount | 1.0.214 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Popis a návod](veracrypt-startup-mount/README.md) | [`CE58E09C...BA01C2A2`](../checksums/SHA256SUMS.txt) |
-| Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Popis a návod](strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](../checksums/SHA256SUMS.txt) |
-| Windows Update Restart Guard | 1.0.143 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Popis a návod](windows-update-restart-guard/README.md) | [`21EB9734...3C2DAF4C`](../checksums/SHA256SUMS.txt) |
-| WDUi Framework SDK | 1.0.0 | [WduiFrameworkSdk-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSdk-1.0.0.zip) | [Popis a návod](wdui-framework/README.md) | [`25E88E95...76427CD1`](../checksums/SHA256SUMS.txt) |
-| WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe) | [Popis a návod](wdui-durable-app-template/README.md) | [`D984C1C7...C472988C`](../checksums/SHA256SUMS.txt) |
+| Codex VeraCrypt Startup Mount | 1.0.214 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Description and guide](veracrypt-startup-mount/README.md) | [`CE58E09C...BA01C2A2`](../checksums/SHA256SUMS.txt) |
+| Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Description and guide](strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](../checksums/SHA256SUMS.txt) |
+| Windows Update Restart Guard | 1.0.143 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Description and guide](windows-update-restart-guard/README.md) | [`21EB9734...3C2DAF4C`](../checksums/SHA256SUMS.txt) |
+| WDUi Framework SDK | 1.0.0 | [WduiFrameworkSdk-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSdk-1.0.0.zip) | [Description and guide](wdui-framework/README.md) | [`25E88E95...76427CD1`](../checksums/SHA256SUMS.txt) |
+| WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe) | [Description and guide](wdui-durable-app-template/README.md) | [`D984C1C7...C472988C`](../checksums/SHA256SUMS.txt) |
 
-Tabulky zkracují SHA-256 kvůli čitelnosti. Plný hash je v app `update.json` a `checksums/SHA256SUMS.txt`.
+The tables shorten SHA-256 values for readability. The full hash is in the application's `update.json` and `checksums/SHA256SUMS.txt`.
 
-## Ve Vývoji
+## In Development
 
-`Jarvis` je interní codename připravovaného projektu, nikoli finální produktový název. Cílem je bezplatná verze **Personal 1.0.0**, která bude zveřejněna pod jiným názvem. Aktuální stav je na stránce [Project codename: Jarvis](jarvis/README.md).
+`Jarvis` is the internal codename of a project under development, not the final product name. The target is a free **Personal 1.0.0** edition, which will be published under a different name. The current status is in the [Jarvis English report](jarvis/README.md); the [Czech report](jarvis/README.cs.md) is also available.
 
-`Planetopia` je interní označení nové verze pluginu ve vývoji pro Unreal Engine 5.8. Aktuální veřejný report s českou částí a anglickým fallbackem je na stránce [Planetopia – vývojový report](planetopia/README.md). Nejde o veřejný download ani o prohlášení, že je produkt hotový.
+`Planetopia` is the internal name of a new plugin version under development for Unreal Engine 5.8. The current public report contains a Czech section and an English fallback at [Planetopia – development report](planetopia/README.md). It is not a public download or a claim that the product is finished.
