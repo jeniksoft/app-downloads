@@ -325,7 +325,7 @@
   "note_cs": "Stav TESTED je podložený důkazy a neznamená přijetí vydání.",
   "schema": "maunder.jarvis.capability-status.v1",
   "source_definition": "apps/jarvis/capability-map.json",
-  "source_revision": "471a74f543a566b788b3dfdf07d98d77b14e61d9dfb758f32b0c1040e88c1b71",
+  "source_revision": "e350e38a0813fb6f6abf15895acb977e8005ef83333e606c38fa5ead142b77f5",
   "status_counts": {
     "NOT_IMPLEMENTED": 1,
     "NOT_TESTED": 4,
