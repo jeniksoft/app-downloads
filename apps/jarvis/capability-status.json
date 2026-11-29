@@ -1,5 +1,5 @@
 {
-  "live_inventory_used": false,
+  "live_inventory_used": true,
   "node_count": 12,
   "nodes": [
     {
@@ -36,9 +36,9 @@
       "label_cs": "Zásady a bezpečnost",
       "label_en": "Policy & safety",
       "layer": "foundation",
-      "observed_scenarios": 3,
+      "observed_scenarios": 40,
       "order": 1,
-      "passed_scenarios": 3,
+      "passed_scenarios": 20,
       "planned_scenarios": 40,
       "scenario_blocks": [
         "F30-F39",
@@ -63,18 +63,18 @@
       "label_cs": "Vývojový agent",
       "label_en": "Developer agent",
       "layer": "agent",
-      "observed_scenarios": 4,
+      "observed_scenarios": 30,
       "order": 0,
-      "passed_scenarios": 4,
+      "passed_scenarios": 30,
       "planned_scenarios": 30,
       "scenario_blocks": [
         "F20-F29",
         "F30-F39",
         "F40-F49"
       ],
-      "status": "TESTING",
-      "status_color": "#ffc857",
-      "status_label_cs": "TESTUJE SE",
+      "status": "TESTED",
+      "status_color": "#35f2b4",
+      "status_label_cs": "OVĚŘENO",
       "subtitle_cs": "pracovní prostor · úpravy · sestavení · zpětné načtení",
       "subtitle_en": "workspace · edit · build · read-back"
     },
@@ -90,7 +90,7 @@
       "label_cs": "Běh modelu",
       "label_en": "Model inference",
       "layer": "agent",
-      "observed_scenarios": 10,
+      "observed_scenarios": 40,
       "order": 1,
       "passed_scenarios": 10,
       "planned_scenarios": 40,
@@ -117,9 +117,9 @@
       "label_cs": "Obnova a provoz",
       "label_en": "Recovery & operations",
       "layer": "operations",
-      "observed_scenarios": 14,
+      "observed_scenarios": 36,
       "order": 0,
-      "passed_scenarios": 14,
+      "passed_scenarios": 26,
       "planned_scenarios": 36,
       "scenario_blocks": [
         "F44-F54",
@@ -144,7 +144,7 @@
       "label_cs": "Pracovní prostor a Git",
       "label_en": "Workspace & Git",
       "layer": "agent",
-      "observed_scenarios": 0,
+      "observed_scenarios": 20,
       "order": 2,
       "passed_scenarios": 0,
       "planned_scenarios": 20,
@@ -170,9 +170,9 @@
       "label_cs": "Ovládání UI a plochy",
       "label_en": "UI & desktop control",
       "layer": "operations",
-      "observed_scenarios": 0,
+      "observed_scenarios": 160,
       "order": 1,
-      "passed_scenarios": 0,
+      "passed_scenarios": 10,
       "planned_scenarios": 160,
       "scenario_blocks": [
         "F70-F79",
@@ -181,9 +181,9 @@
         "F400-F459",
         "F590-F639"
       ],
-      "status": "NOT_TESTED",
-      "status_color": "#6ca8ff",
-      "status_label_cs": "NEOTESTOVÁNO",
+      "status": "TESTING",
+      "status_color": "#ffc857",
+      "status_label_cs": "TESTUJE SE",
       "subtitle_cs": "WDUi · UIA · Tyr · účinek cíle",
       "subtitle_en": "WDUi · UIA · Tyr · target effect"
     },
@@ -199,9 +199,9 @@
       "label_cs": "Pověření a poskytovatelé",
       "label_en": "Credentials & providers",
       "layer": "operations",
-      "observed_scenarios": 0,
+      "observed_scenarios": 40,
       "order": 2,
-      "passed_scenarios": 0,
+      "passed_scenarios": 10,
       "planned_scenarios": 40,
       "scenario_blocks": [
         "F80-F89",
@@ -209,9 +209,9 @@
         "F170-F179",
         "F580-F589"
       ],
-      "status": "NOT_TESTED",
-      "status_color": "#6ca8ff",
-      "status_label_cs": "NEOTESTOVÁNO",
+      "status": "TESTING",
+      "status_color": "#ffc857",
+      "status_label_cs": "TESTUJE SE",
       "subtitle_cs": "seznam schválených poskytovatelů · cena · soukromí · záložní trasa",
       "subtitle_en": "allowlist · cost · privacy · fallback"
     },
@@ -227,7 +227,7 @@
       "label_cs": "Instalace a migrace",
       "label_en": "Setup & migration",
       "layer": "operations",
-      "observed_scenarios": 0,
+      "observed_scenarios": 62,
       "order": 3,
       "passed_scenarios": 0,
       "planned_scenarios": 62,
@@ -257,7 +257,7 @@
       "label_cs": "Důkazy a uzavření",
       "label_en": "Evidence & closeout",
       "layer": "operations",
-      "observed_scenarios": 0,
+      "observed_scenarios": 30,
       "order": 4,
       "passed_scenarios": 0,
       "planned_scenarios": 30,
@@ -284,7 +284,7 @@
       "label_cs": "Doplňky a rozšíření",
       "label_en": "Plugins & extensions",
       "layer": "frontier",
-      "observed_scenarios": 0,
+      "observed_scenarios": 10,
       "order": 0,
       "passed_scenarios": 0,
       "planned_scenarios": 10,
@@ -322,14 +322,14 @@
       "subtitle_en": "G3D0–G3D14 · architecture-only"
     }
   ],
-  "note_cs": "Výchozí mapa používá pouze očištěný výchozí stav z dokumentované evidence; pro živý stav předejte seznam stavů ze scénářového běhu.",
+  "note_cs": "Stav TESTED je podložený důkazy a neznamená přijetí vydání.",
   "schema": "maunder.jarvis.capability-status.v1",
   "source_definition": "apps/jarvis/capability-map.json",
-  "source_revision": "documented-baseline",
+  "source_revision": "471a74f543a566b788b3dfdf07d98d77b14e61d9dfb758f32b0c1040e88c1b71",
   "status_counts": {
     "NOT_IMPLEMENTED": 1,
-    "NOT_TESTED": 6,
-    "TESTED": 1,
-    "TESTING": 4
+    "NOT_TESTED": 4,
+    "TESTED": 2,
+    "TESTING": 5
   }
 }
