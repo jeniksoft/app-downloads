@@ -121,22 +121,18 @@ release-readiness claim.
 <!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->
 ## Roadmap graphs
 
-The roadmap visuals are part of this repository and are now linked directly
-from the README so GitHub renders them instead of leaving them as unused files.
-The implementation overview and architecture dependency graph are the compact
-entry points; the chapter and history graphs provide the detailed views.
+The complete roadmap visuals live in a [separate English graph page](ROADMAP_GRAPHS.md),
+so this README stays compact and each graph can be opened separately on mobile.
+A [Czech graph page](ROADMAP_GRAPHS.cs.md) is available as well.
 
-![Jarvis roadmap implementation overview](visuals/implementation-overview.svg)
+Direct sources: [implementation overview](visuals/implementation-overview.svg) ·
+[architecture dependencies](visuals/architecture-map.svg) ·
+[architecture chapters](visuals/architecture-chapters.svg) ·
+[progress history](visuals/progress-history.svg) ·
+[milestone evidence](visuals/milestone-evidence.svg) ·
+[roadmap and edition history](visuals/roadmap-editions.svg).
 
-![Jarvis architecture dependency graph](visuals/architecture-map.svg)
-
-![Jarvis architecture chapters](visuals/architecture-chapters.svg)
-
-![Jarvis progress history](visuals/progress-history.svg)
-
-Detailed graphs: [milestone evidence matrix](visuals/milestone-evidence.svg) ·
-[full roadmap and edition history](visuals/roadmap-editions.svg).
-The roadmap metrics are separate from the single-computer QA PASS count above.
+Roadmap metrics are separate from the single-computer QA PASS count above.
 <!-- JARVIS_ROADMAP_GRAPHS_END -->
 
 ## What is being prepared
