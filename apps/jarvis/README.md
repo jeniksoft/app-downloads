@@ -56,6 +56,21 @@ The [detailed snapshot](progress.json) may contain older QA fields using a
 different methodology.
 <!-- JARVIS_IMPLEMENTATION_PROGRESS_END -->
 
+<!-- JARVIS_SPEECH_ROLES_BEGIN -->
+## Speech model roles
+
+The Model Library exposes separate `TTS` (text-to-speech) and `STT`
+(speech-to-text) roles. They are independent authorization modes for local and
+cloud identities; a cloud candidate additionally needs an independent
+`Cloud` grant. Local models remain user-managed and are not interchangeable
+with a cloud provider.
+
+This is a catalog and authorization boundary, not proof of live voice
+operation. A live TTS -> audio endpoint/loopback -> STT path counts only after
+the actual effect, durable audio receipt, read-back and semantic quality are
+verified. A cloud PASS never substitutes for a separate local-model pass.
+<!-- JARVIS_SPEECH_ROLES_END -->
+
 <!-- JARVIS_CAPABILITY_MAP_BEGIN -->
 ## Capability constellation
 
