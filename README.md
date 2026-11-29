@@ -102,7 +102,6 @@ The repository must not contain:
 apps/
   <app-id>/
     README.md
-    README.cs.md
     update.json
     <AppName>Setup.exe
 checksums/
