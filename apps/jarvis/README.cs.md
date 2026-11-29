@@ -47,6 +47,20 @@ Toto číslo NENÍ produkční připravenost, živé QA ani přijetí vydání. 
 
 <!-- JARVIS_IMPLEMENTATION_PROGRESS_END -->
 
+<!-- JARVIS_SPEECH_ROLES_BEGIN -->
+## Hlasové role modelů
+
+Knihovna modelů má oddělené role `TTS` (text na řeč) a `STT` (řeč na text).
+Role jsou samostatná oprávnění pro lokální i cloudové identity; cloudový kandidát
+navíc potřebuje nezávislé oprávnění `Cloud`. Lokální modely zůstávají pod
+správou uživatele a nejsou zaměnitelné s cloudovým providerem.
+
+Jde o hranici katalogu a autorizace, nikoli o důkaz živého hlasového provozu.
+Živý TTS → audio endpoint/loopback → STT se započítá až po ověření skutečného
+účinku, trvalého audio receipt, read-backu a sémantické kvality. Cloudový PASS
+nenahrazuje samostatný průchod lokálního modelu.
+<!-- JARVIS_SPEECH_ROLES_END -->
+
 <!-- JARVIS_CAPABILITY_MAP_BEGIN -->
 ## Sci-fi mapa schopností
 
