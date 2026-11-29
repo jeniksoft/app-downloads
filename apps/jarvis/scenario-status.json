@@ -1,12 +1,12 @@
 {
   "schema": "maunder.jarvis.single-computer-scenario-status.v1",
-  "source_revision": "e350e38a0813fb6f6abf15895acb977e8005ef83333e606c38fa5ead142b77f5",
+  "source_revision": "4cef17d677e65af453499755b1b0819b1104c4dda8d8950d113745fe275e45f0",
   "live_inventory_used": true,
   "total_scenarios": 640,
-  "next_scenario": "F94",
+  "next_scenario": "F95",
   "status_counts": {
-    "PASS": 103,
-    "NOT_RUN": 537,
+    "PASS": 104,
+    "NOT_RUN": 536,
     "FAIL": 0,
     "UNKNOWN": 0,
     "DIRTY": 0
@@ -106,6 +106,7 @@
     "F91",
     "F92",
     "F93",
+    "F94",
     "F480",
     "F481",
     "F482",
@@ -606,10 +607,10 @@
     {
       "id": "F90-F99",
       "total": 10,
-      "passed": 4,
+      "passed": 5,
       "status_counts": {
-        "PASS": 4,
-        "NOT_RUN": 6,
+        "PASS": 5,
+        "NOT_RUN": 5,
         "FAIL": 0,
         "UNKNOWN": 0,
         "DIRTY": 0
@@ -633,7 +634,7 @@
         },
         {
           "id": "F94",
-          "status": "NOT_RUN"
+          "status": "PASS"
         },
         {
           "id": "F95",
@@ -4047,7 +4048,7 @@
     },
     {
       "id": "F94",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "block": "F90-F99"
     },
     {
@@ -6791,3 +6792,4 @@
     ]
   }
 }
+
