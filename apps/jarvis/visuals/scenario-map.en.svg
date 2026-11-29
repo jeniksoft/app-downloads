@@ -11,10 +11,10 @@
 <rect x="18" y="18" width="1668" height="1286" rx="22" fill="url(#grid)" stroke="#31568f" stroke-opacity=".7"/>
 <text x="44" y="70" fill="#8fbaff" font-family="Segoe UI,Arial,sans-serif" font-size="16" letter-spacing="4">MAUNDER / JARVIS</text>
 <text x="44" y="112" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" letter-spacing="1.4">SCENARIO STATUS MAP</text>
-<text x="44" y="144" fill="#93a9ce" font-family="Segoe UI,Arial,sans-serif" font-size="14">LIVE SCENARIO INVENTORY · e350e38a0813fb6f</text>
+<text x="44" y="144" fill="#93a9ce" font-family="Segoe UI,Arial,sans-serif" font-size="14">LIVE SCENARIO INVENTORY · 4cef17d677e65af4</text>
 <text x="1660" y="68" text-anchor="end" fill="#d9e7ff" font-family="Segoe UI,Arial,sans-serif" font-size="17">640 SCENARIOS</text>
-<text x="1660" y="96" text-anchor="end" fill="#35f2b4" font-family="Segoe UI,Arial,sans-serif" font-size="17">103 PASS</text>
-<text x="1660" y="122" text-anchor="end" fill="#a9c8ff" font-family="Segoe UI,Arial,sans-serif" font-size="15">NEXT: F94</text>
+<text x="1660" y="96" text-anchor="end" fill="#35f2b4" font-family="Segoe UI,Arial,sans-serif" font-size="17">104 PASS</text>
+<text x="1660" y="122" text-anchor="end" fill="#a9c8ff" font-family="Segoe UI,Arial,sans-serif" font-size="15">NEXT: F95</text>
 <line x1="44" y1="164" x2="1660" y2="164" stroke="#4676bd" stroke-opacity=".5"/>
 <g id="block-F00-F09">
 <rect x="44" y="188" width="188" height="112" rx="12" fill="url(#panel)" stroke="#35f2b4" stroke-opacity=".8"/>
@@ -334,7 +334,7 @@
 <g id="block-F90-F99">
 <rect x="248" y="316" width="188" height="112" rx="12" fill="url(#panel)" stroke="#31568f" stroke-opacity=".8"/>
 <text x="262" y="341" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">F90-F99</text>
-<text x="422" y="341" text-anchor="end" fill="#31568f" font-family="Consolas,monospace" font-size="13">4/10</text>
+<text x="422" y="341" text-anchor="end" fill="#31568f" font-family="Consolas,monospace" font-size="13">5/10</text>
 <g><title>F90 — PASS</title>
 <rect x="262" y="355" width="24" height="20" rx="5" fill="#35f2b4" fill-opacity=".17" stroke="#35f2b4" stroke-opacity=".82"/>
 <text x="274" y="369" text-anchor="middle" fill="#35f2b4" font-family="Consolas,monospace" font-size="10" font-weight="700">90</text></g>
@@ -347,9 +347,9 @@
 <g><title>F93 — PASS</title>
 <rect x="355" y="355" width="24" height="20" rx="5" fill="#35f2b4" fill-opacity=".17" stroke="#35f2b4" stroke-opacity=".82"/>
 <text x="367" y="369" text-anchor="middle" fill="#35f2b4" font-family="Consolas,monospace" font-size="10" font-weight="700">93</text></g>
-<g><title>F94 — NOT RUN</title>
-<rect x="386" y="355" width="24" height="20" rx="5" fill="#6ca8ff" fill-opacity=".17" stroke="#6ca8ff" stroke-opacity=".82"/>
-<text x="398" y="369" text-anchor="middle" fill="#6ca8ff" font-family="Consolas,monospace" font-size="10" font-weight="700">94</text></g>
+<g><title>F94 — PASS</title>
+<rect x="386" y="355" width="24" height="20" rx="5" fill="#35f2b4" fill-opacity=".17" stroke="#35f2b4" stroke-opacity=".82"/>
+<text x="398" y="369" text-anchor="middle" fill="#35f2b4" font-family="Consolas,monospace" font-size="10" font-weight="700">94</text></g>
 <g><title>F95 — NOT RUN</title>
 <rect x="262" y="384" width="24" height="20" rx="5" fill="#6ca8ff" fill-opacity=".17" stroke="#6ca8ff" stroke-opacity=".82"/>
 <text x="274" y="398" text-anchor="middle" fill="#6ca8ff" font-family="Consolas,monospace" font-size="10" font-weight="700">95</text></g>
@@ -2257,9 +2257,9 @@
 <text x="1622" y="1166" text-anchor="middle" fill="#6ca8ff" font-family="Consolas,monospace" font-size="10" font-weight="700">649</text></g>
 </g>
 <circle cx="50" cy="1244" r="6" fill="#35f2b4" filter="url(#glow)"/>
-<text x="64" y="1249" fill="#cfe0ff" font-family="Segoe UI,Arial,sans-serif" font-size="12">PASS · 103</text>
+<text x="64" y="1249" fill="#cfe0ff" font-family="Segoe UI,Arial,sans-serif" font-size="12">PASS · 104</text>
 <circle cx="260" cy="1244" r="6" fill="#6ca8ff" filter="url(#glow)"/>
-<text x="274" y="1249" fill="#cfe0ff" font-family="Segoe UI,Arial,sans-serif" font-size="12">NOT RUN · 537</text>
+<text x="274" y="1249" fill="#cfe0ff" font-family="Segoe UI,Arial,sans-serif" font-size="12">NOT RUN · 536</text>
 <circle cx="470" cy="1244" r="6" fill="#ff5f8f" filter="url(#glow)"/>
 <text x="484" y="1249" fill="#cfe0ff" font-family="Segoe UI,Arial,sans-serif" font-size="12">FAIL · 0</text>
 <circle cx="680" cy="1244" r="6" fill="#c792ea" filter="url(#glow)"/>
@@ -2267,3 +2267,4 @@
 <circle cx="890" cy="1244" r="6" fill="#ffc857" filter="url(#glow)"/>
 <text x="904" y="1249" fill="#cfe0ff" font-family="Segoe UI,Arial,sans-serif" font-size="12">IMPACTED · 0</text>
 </svg>
+
