@@ -1,98 +1,114 @@
-# Projektové kódové označení: Jarvis
+# Project codename: Jarvis
 
-**Jazyk:** **Čeština (výchozí)** · [Anglická verze](README.en.md)
+**Language:** **English (default)** · [Čeština](README.cs.md)
 
-<p><a href="README.en.md">🇬🇧 <strong>Otevřít anglickou verzi</strong></a></p>
+<p><a href="README.cs.md">🇨🇿 <strong>Otevřít český README</strong></a></p>
 
-**Jarvis je interní kódové označení projektu ve vývoji, nikoli finální název produktu.**
+**Jarvis is an internal project codename, not the final product name.**
 
-Cílem je bezplatná edice **Personal 1.0.0**. Až bude připravená k veřejnému vydání, bude zde zveřejněna pod jiným produktovým názvem.
+The target is a free **Personal 1.0.0** edition. When it is ready for public
+release, it will be published under a different product name.
 
-Aktuálně zde není žádný veřejný instalační balíček ke stažení. Dřívější vývojové a beta sestavení byla ze stahovacího kanálu odstraněna, protože neodpovídají cílové kvalitě a rozsahu verze 1.0.0.
+There is currently no public installer available. Earlier development and beta
+builds were removed from the download channel because they did not meet the
+target quality and scope for version 1.0.0.
 
-## Zpětná vazba
+## Feedback
 
-Jarvis je veřejně sledovaný vývojový projekt. Pro zpětnou vazbu použij prosím jednu z těchto cest:
+Jarvis is a publicly tracked development project:
 
-- [🐞 Nahlásit chybu](https://github.com/jeniksoft/app-downloads/issues/new?template=bug_report.yml)
-- [💡 Navrhnout zlepšení](https://github.com/jeniksoft/app-downloads/issues/new?template=feature_request.yml)
-- [💬 Otevřít diskuzi](https://github.com/jeniksoft/app-downloads/discussions)
+- [🐞 Report a bug](https://github.com/jeniksoft/app-downloads/issues/new?template=bug_report.yml)
+- [💡 Suggest an improvement](https://github.com/jeniksoft/app-downloads/issues/new?template=feature_request.yml)
+- [💬 Start a discussion](https://github.com/jeniksoft/app-downloads/discussions)
 
-Do veřejných příspěvků nevkládej hesla, tokeny, osobní údaje ani celé soukromé logy. Přikládej pouze očištěné a nezbytné informace.
+Do not post passwords, tokens, personal data or complete private logs. Attach
+only cleaned and necessary information.
 
-## Věkové omezení (18+)
+## Age restriction (18+)
 
-Jarvis je určen výhradně dospělým uživatelům od 18 let. Pokud ti ještě nebylo 18 let, Jarvis nepoužívej.
+Jarvis is intended exclusively for adults aged 18 and over. If you are under
+18, do not use Jarvis.
 
 <!-- JARVIS_IMPLEMENTATION_PROGRESS_BEGIN -->
-## Jarvis Personal: stav implementace z roadmapy
+## Jarvis Personal: implementation roadmap status
 
-**796 / 951 = 83.70 % s implementační evidencí**
+**796 / 951 = 83.70% with implementation evidence**
 
-Všechny vrcholové i vnořené řezy mají stejnou váhu. Implementační evidence počítá stavy ověřeno, implementováno bez ověření a připraveno k vydání; implementováno bez ověření není ověření ani přijetí vydání. Staré vážené evidenční přehledy se nezobrazují.
+Implementation evidence counts `verified`, `implemented-unverified` and
+`release-ready` slices. `implemented-unverified` is not verification or release
+acceptance. Retired weighted progress views are not displayed here.
 
-| Roadmapová skupina | S implementační evidencí / celkem |
+| Roadmap group | With implementation evidence / total |
 | --- | ---: |
-| Platformní základy | 55 / 55 |
-| Běhové jádro | 64 / 64 |
+| Platform foundations | 55 / 55 |
+| Runtime core | 64 / 64 |
 | Personal 1.0.0 | 144 / 149 |
-| Volitelné tratě | 138 / 166 |
-| Tým | 70 / 70 |
-| Podnik | 63 / 63 |
-| Průřezové tratě schopností | 262 / 384 |
+| Optional tracks | 138 / 166 |
+| Teams | 70 / 70 |
+| Enterprise | 63 / 63 |
+| Cross-cutting capability tracks | 262 / 384 |
 
-Stav: 499 ověřeno, 297 implementováno bez ověření, 0 připraveno k vydání, 4 rozpracováno, 149 pouze architektura, 2 odloženo.
+Status: 499 verified, 297 implemented-unverified, 0 release-ready,
+4 in-progress, 149 architecture-only, 2 deferred.
 
-Toto číslo NENÍ produkční připravenost, živé QA ani přijetí vydání. [Podrobný snímek](progress.json) může obsahovat historická QA pole s jinou metodikou.
-
+This number is **not** production readiness, live QA or release acceptance.
+The [detailed snapshot](progress.json) may contain older QA fields using a
+different methodology.
 <!-- JARVIS_IMPLEMENTATION_PROGRESS_END -->
 
 <!-- JARVIS_CAPABILITY_MAP_BEGIN -->
-## Sci-fi mapa schopností
+## Capability constellation
 
-![Mapa schopností Maunder Jarvis](visuals/capability-map.svg)
+![Maunder Jarvis capability constellation](visuals/capability-map.en.svg)
 
-Mapa je graf schopností a závislostí, ne seznam intervalů scénářů. Každý uzel
-ukazuje implementační stav, QA stav a počet přidružených scénářů; šipky vedou od
-nutných předpokladů k navazující schopnosti.
+This is a dependency graph of capabilities, not a list of scenario ranges.
+Each node shows implementation state, QA state and associated scenario
+coverage; arrows point from prerequisites to dependent capabilities.
 
-**Snímek:** doloženého výchozího stavu · zdrojová revize `dokumentovaný-výchozí-stav` ·
-12 uzlů schopností
+**Snapshot:** documented baseline · source revision `documented-baseline` ·
+12 capability nodes
 
-| Stav | Uzly |
+| State | Nodes |
 | --- | ---: |
-| Ověřeno | 1 |
-| Testuje se | 4 |
-| Neotestováno | 6 |
-| Neimplementováno | 1 |
+| Tested | 1 |
+| Testing | 4 |
+| Not Tested | 6 |
+| Not Implemented | 1 |
 
-`TESTED` znamená PASS podložený důkazy, nikoli přijetí vydání. `TESTING` je
-částečně doložená nebo právě ověřovaná schopnost. `NOT_TESTED` nemá aktuální
-důkaz QA a `NOT_IMPLEMENTED` zůstává pouze architekturou. Graf záměrně ukazuje
-i závislosti na schopnostech, které ještě nejsou implementované.
+`TESTED` means evidence-bound PASS, not release acceptance. `TESTING` means
+that part of the capability is evidenced or currently being verified.
+`NOT_TESTED` has no current QA evidence. `NOT_IMPLEMENTED` remains
+architecture-only. The graph intentionally includes future dependencies.
 
-### Aktualizace bez GitHub Actions
+### Updating without GitHub Actions
 
-Mapa se aktualizuje místně ze scénářového běhu. Jedním příkazem se z kořene
-tohoto repozitáře načte očištěný seznam stavů z CPM (bez zadání, tajemství a
-surových výstupů) a znovu se vytvoří graf:
+Refresh the map locally from the scenario runtime. From this repository, run
+one command with a local CPM checkout and its sanitised scenario ledger:
 
 ```powershell
 python tools/update_jarvis_capability_map.py --cpm-root Z:\Codex\CPM --state Z:\Codex\CPM\qa\scenario-state.json
 python tools/generate_jarvis_capability_map.py --check
 ```
 
-Generátor je deterministický a mění pouze `capability-status.json`, českou a
-anglickou SVG mapu a tuto označenou část dokumentace. Neexistuje automatizace,
-placený spouštěč ani síťové volání; změna se publikuje běžným chráněným PR.
+The bridge transfers only machine-readable inventory: no prompts, secrets or
+raw model output. The generator is deterministic and changes only
+`capability-status.json`, both language SVG maps and the marked README
+sections. There is no workflow, paid runner or network call; publish changes
+through a normal protected PR.
 <!-- JARVIS_CAPABILITY_MAP_END -->
 
-## Co se připravuje
+## What is being prepared
 
-Personal 1.0.0 má být osobní agent pro Windows s předností místního běhu. Může používat místní modely, modely v síti LAN i uživatelem zvoleného poskytovatele a nemá vyžadovat povinný Jeniksoftův cloud pro výpočty modelů ani Jeniksoftovy tokenové platby.
+Personal 1.0.0 is intended to be a local-first personal Windows agent. It may
+use local models, models on a LAN or a provider selected by the user; it must
+not require a mandatory Jeniksoft inference cloud or Jeniksoft token payments.
 
-Vývoj se nyní soustředí především na spolehlivost, obnovu, bezpečnost akcí, práci s důkazy a zdroji, paměť, podporu a reprodukci chyb, řízený samovývoj, instalaci a návrat k předchozí verzi a ověření na různých skutečných počítačích.
+Current work focuses on reliability, recovery, action safety, evidence and
+source handling, memory, support/reproduction, supervised self-development,
+installation/rollback and validation on real computers.
 
-## Dostupnost
+## Availability
 
-Veřejné datum vydání zatím není stanoveno. Verze 1.0.0 bude zveřejněna až po splnění bran vydání; samotný počet implementovaných funkcí není důvodem označit sestavení za hotové.
+No public release date has been set. Version 1.0.0 will be published only
+after the release gates are satisfied; implementation count alone is not a
+release claim.
