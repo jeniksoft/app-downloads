@@ -112,21 +112,17 @@ prohlášení připravenosti k vydání.
 <!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->
 ## Grafy roadmapy
 
-Roadmapové vizualizace jsou součástí tohoto repozitáře a README na ně nyní
-odkazuje přímo, takže je GitHub zobrazí místo toho, aby zůstaly jen jako
-nepoužité soubory. Přehled implementace a graf architektonických závislostí
-jsou kompaktní vstupy; kapitoly a historie poskytují podrobnější pohled.
+Kompletní grafy roadmapy jsou v [samostatném českém souboru](ROADMAP_GRAPHS.cs.md),
+aby README zůstalo kompaktní a každý graf šel otevřít samostatně i na mobilu.
+K dispozici je také [anglická stránka grafů](ROADMAP_GRAPHS.md).
 
-![Přehled implementace roadmapy Jarvis](visuals/implementation-overview.svg)
+Přímé zdroje: [přehled implementace](visuals/implementation-overview.svg) ·
+[architektonické závislosti](visuals/architecture-map.svg) ·
+[architektonické kapitoly](visuals/architecture-chapters.svg) ·
+[historie pokroku](visuals/progress-history.svg) ·
+[milestone evidence](visuals/milestone-evidence.svg) ·
+[roadmapa a historie edic](visuals/roadmap-editions.svg).
 
-![Graf architektonických závislostí Jarvis](visuals/architecture-map.svg)
-
-![Architektonické kapitoly Jarvis](visuals/architecture-chapters.svg)
-
-![Historie pokroku Jarvis](visuals/progress-history.svg)
-
-Podrobné grafy: [matice milestone evidence](visuals/milestone-evidence.svg) ·
-[celá roadmapa a historie edic](visuals/roadmap-editions.svg).
 Metriky roadmapy jsou oddělené od počtu PASS single-computer scénářů výše.
 <!-- JARVIS_ROADMAP_GRAPHS_END -->
 
