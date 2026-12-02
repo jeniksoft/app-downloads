@@ -111,7 +111,8 @@ result, durable receipt, target-effect/read-back and semantic verification.
 
 Completed scenario IDs in this snapshot: `F00, F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F480, F481, F482, F483, F484, F485, F486, F487, F488`.
 
-The machine-readable snapshot is [`scenario-status.json`](scenario-status.json).
+The machine-readable snapshot is [`scenario-status.json`](scenario-status.json),
+and the regularly refreshed evidence table is [`scenario-report.md`](scenario-report.md).
 It contains only scenario IDs, statuses and ten-scenario blocks; prompts,
 evidence paths, workspace paths, model output and host identifiers are excluded.
 Source revision: `e350e38a0813fb6f6abf15895acb977e8005ef83333e606c38fa5ead142b77f5`. This is QA progress, not a
@@ -121,10 +122,10 @@ release-readiness claim.
 <!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->
 ## Roadmap graphs
 
-The roadmap visuals are part of this repository and are now linked directly
-from the README so GitHub renders them instead of leaving them as unused files.
-The implementation overview and architecture dependency graph are the compact
-entry points; the chapter and history graphs provide the detailed views.
+The roadmap visuals are part of this repository. The compact graphs are shown
+below; the detailed graph index is a separate Markdown page so GitHub can
+render the roadmap in bounded pages instead of trying to display one 60,000px
+SVG.
 
 ![Jarvis roadmap implementation overview](visuals/implementation-overview.svg)
 
@@ -134,8 +135,8 @@ entry points; the chapter and history graphs provide the detailed views.
 
 ![Jarvis progress history](visuals/progress-history.svg)
 
-Detailed graphs: [milestone evidence matrix](visuals/milestone-evidence.svg) ·
-[full roadmap and edition history](visuals/roadmap-editions.svg).
+[Detailed roadmap graph index](visuals/roadmap-graphs.md) ·
+[Czech graph index](visuals/roadmap-graphs.cs.md).
 The roadmap metrics are separate from the single-computer QA PASS count above.
 <!-- JARVIS_ROADMAP_GRAPHS_END -->
 

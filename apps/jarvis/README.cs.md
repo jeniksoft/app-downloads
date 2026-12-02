@@ -102,7 +102,8 @@ sémantické kontroly.
 
 Hotové ID scénářů v tomto snímku: `F00, F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F480, F481, F482, F483, F484, F485, F486, F487, F488`.
 
-Strojově čitelný snímek je [`scenario-status.json`](scenario-status.json).
+Strojově čitelný snímek je [`scenario-status.json`](scenario-status.json) a
+pravidelně obnovovaná tabulka důkazů je [`scenario-report.cs.md`](scenario-report.cs.md).
 Obsahuje pouze ID scénářů, jejich stav a bloky po deseti; zadání, cesty k
 důkazům, pracovní cesty, výstup modelu ani identita hosta se nezveřejňují.
 Zdrojová revize: `e350e38a0813fb6f6abf15895acb977e8005ef83333e606c38fa5ead142b77f5`. Jde o QA postup, nikoli o
@@ -112,10 +113,9 @@ prohlášení připravenosti k vydání.
 <!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->
 ## Grafy roadmapy
 
-Roadmapové vizualizace jsou součástí tohoto repozitáře a README na ně nyní
-odkazuje přímo, takže je GitHub zobrazí místo toho, aby zůstaly jen jako
-nepoužité soubory. Přehled implementace a graf architektonických závislostí
-jsou kompaktní vstupy; kapitoly a historie poskytují podrobnější pohled.
+Roadmapové vizualizace jsou součástí tohoto repozitáře. Kompaktní grafy jsou
+zobrazené níže; podrobné grafy mají samostatnou Markdown stránku, aby je GitHub
+vykreslil po omezených stránkách místo jednoho SVG vysokého přes 60 000 px.
 
 ![Přehled implementace roadmapy Jarvis](visuals/implementation-overview.svg)
 
@@ -125,8 +125,8 @@ jsou kompaktní vstupy; kapitoly a historie poskytují podrobnější pohled.
 
 ![Historie pokroku Jarvis](visuals/progress-history.svg)
 
-Podrobné grafy: [matice milestone evidence](visuals/milestone-evidence.svg) ·
-[celá roadmapa a historie edic](visuals/roadmap-editions.svg).
+[Podrobný index grafů roadmapy](visuals/roadmap-graphs.cs.md) ·
+[anglický index grafů](visuals/roadmap-graphs.md).
 Metriky roadmapy jsou oddělené od počtu PASS single-computer scénářů výše.
 <!-- JARVIS_ROADMAP_GRAPHS_END -->
 

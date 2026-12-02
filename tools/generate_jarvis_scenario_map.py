@@ -226,7 +226,8 @@ result, durable receipt, target-effect/read-back and semantic verification.
 
 Completed scenario IDs in this snapshot: `{passed}`.
 
-The machine-readable snapshot is [`scenario-status.json`](scenario-status.json).
+The machine-readable snapshot is [`scenario-status.json`](scenario-status.json),
+and the regularly refreshed evidence table is [`scenario-report.md`](scenario-report.md).
 It contains only scenario IDs, statuses and ten-scenario blocks; prompts,
 evidence paths, workspace paths, model output and host identifiers are excluded.
 Source revision: `{snapshot['source_revision']}`. This is QA progress, not a
@@ -247,7 +248,8 @@ sémantické kontroly.
 
 Hotové ID scénářů v tomto snímku: `{passed}`.
 
-Strojově čitelný snímek je [`scenario-status.json`](scenario-status.json).
+Strojově čitelný snímek je [`scenario-status.json`](scenario-status.json) a
+pravidelně obnovovaná tabulka důkazů je [`scenario-report.cs.md`](scenario-report.cs.md).
 Obsahuje pouze ID scénářů, jejich stav a bloky po deseti; zadání, cesty k
 důkazům, pracovní cesty, výstup modelu ani identita hosta se nezveřejňují.
 Zdrojová revize: `{snapshot['source_revision']}`. Jde o QA postup, nikoli o
@@ -260,10 +262,10 @@ def roadmap_graphs_section(english: bool = False) -> str:
         return """<!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->
 ## Roadmap graphs
 
-The roadmap visuals are part of this repository and are now linked directly
-from the README so GitHub renders them instead of leaving them as unused files.
-The implementation overview and architecture dependency graph are the compact
-entry points; the chapter and history graphs provide the detailed views.
+The roadmap visuals are part of this repository. The compact graphs are shown
+below; the detailed graph index is a separate Markdown page so GitHub can
+render the roadmap in bounded pages instead of trying to display one 60,000px
+SVG.
 
 ![Jarvis roadmap implementation overview](visuals/implementation-overview.svg)
 
@@ -273,17 +275,16 @@ entry points; the chapter and history graphs provide the detailed views.
 
 ![Jarvis progress history](visuals/progress-history.svg)
 
-Detailed graphs: [milestone evidence matrix](visuals/milestone-evidence.svg) ·
-[full roadmap and edition history](visuals/roadmap-editions.svg).
+[Detailed roadmap graph index](visuals/roadmap-graphs.md) ·
+[Czech graph index](visuals/roadmap-graphs.cs.md).
 The roadmap metrics are separate from the single-computer QA PASS count above.
 <!-- JARVIS_ROADMAP_GRAPHS_END -->"""
     return """<!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->
 ## Grafy roadmapy
 
-Roadmapové vizualizace jsou součástí tohoto repozitáře a README na ně nyní
-odkazuje přímo, takže je GitHub zobrazí místo toho, aby zůstaly jen jako
-nepoužité soubory. Přehled implementace a graf architektonických závislostí
-jsou kompaktní vstupy; kapitoly a historie poskytují podrobnější pohled.
+Roadmapové vizualizace jsou součástí tohoto repozitáře. Kompaktní grafy jsou
+zobrazené níže; podrobné grafy mají samostatnou Markdown stránku, aby je GitHub
+vykreslil po omezených stránkách místo jednoho SVG vysokého přes 60 000 px.
 
 ![Přehled implementace roadmapy Jarvis](visuals/implementation-overview.svg)
 
@@ -293,8 +294,8 @@ jsou kompaktní vstupy; kapitoly a historie poskytují podrobnější pohled.
 
 ![Historie pokroku Jarvis](visuals/progress-history.svg)
 
-Podrobné grafy: [matice milestone evidence](visuals/milestone-evidence.svg) ·
-[celá roadmapa a historie edic](visuals/roadmap-editions.svg).
+[Podrobný index grafů roadmapy](visuals/roadmap-graphs.cs.md) ·
+[anglický index grafů](visuals/roadmap-graphs.md).
 Metriky roadmapy jsou oddělené od počtu PASS single-computer scénářů výše.
 <!-- JARVIS_ROADMAP_GRAPHS_END -->"""
 
@@ -333,14 +334,21 @@ def main(argv: list[str] | None = None) -> int:
     svg_en_text = render_svg(snapshot, english=True)
     if args.check:
         pattern = re.compile(r"<!-- JARVIS_SCENARIO_MAP_BEGIN -->.*?<!-- JARVIS_SCENARIO_MAP_END -->", re.S)
-        expected_cs = pattern.sub(lambda _match: scenario_readme_section(snapshot, False), readme_cs.read_text(encoding="utf-8"))
-        expected_en = pattern.sub(lambda _match: scenario_readme_section(snapshot, True), readme_en.read_text(encoding="utf-8"))
+        current_cs = readme_cs.read_text(encoding="utf-8")
+        current_en = readme_en.read_text(encoding="utf-8")
+        expected_cs = pattern.sub(lambda _match: scenario_readme_section(snapshot, False), current_cs)
+        expected_en = pattern.sub(lambda _match: scenario_readme_section(snapshot, True), current_en)
+        graph_pattern = re.compile(r"<!-- JARVIS_ROADMAP_GRAPHS_BEGIN -->.*?<!-- JARVIS_ROADMAP_GRAPHS_END -->", re.S)
+        expected_cs = graph_pattern.sub(lambda _match: roadmap_graphs_section(False), expected_cs)
+        expected_en = graph_pattern.sub(lambda _match: roadmap_graphs_section(True), expected_en)
         return 0 if (
             status_path.read_text(encoding="utf-8") == status_text
             and svg_path.read_text(encoding="utf-8") == svg_text
             and svg_en_path.read_text(encoding="utf-8") == svg_en_text
             and expected_cs == readme_cs.read_text(encoding="utf-8")
             and expected_en == readme_en.read_text(encoding="utf-8")
+            and graph_pattern.search(current_cs)
+            and graph_pattern.search(current_en)
         ) else 1
     status_path.write_text(status_text, encoding="utf-8")
     svg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -348,6 +356,8 @@ def main(argv: list[str] | None = None) -> int:
     svg_en_path.write_text(svg_en_text, encoding="utf-8")
     replace_or_insert(readme_cs, scenario_readme_section(snapshot, False), "JARVIS_SCENARIO_MAP", "## Co se připravuje")
     replace_or_insert(readme_en, scenario_readme_section(snapshot, True), "JARVIS_SCENARIO_MAP", "## What is being prepared")
+    replace_or_insert(readme_cs, roadmap_graphs_section(False), "JARVIS_ROADMAP_GRAPHS", "## Co se připravuje")
+    replace_or_insert(readme_en, roadmap_graphs_section(True), "JARVIS_ROADMAP_GRAPHS", "## What is being prepared")
     return 0
 
 
