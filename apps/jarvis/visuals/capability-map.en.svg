@@ -13,10 +13,10 @@
 <circle cx="1470" cy="80" r="240" fill="#1d62a8" opacity=".08" filter="url(#glow)"/>
 <text x="70" y="78" fill="#8fbaff" font-family="Segoe UI,Arial,sans-serif" font-size="18" letter-spacing="4">MAUNDER / JARVIS</text>
 <text x="70" y="125" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="2">CAPABILITY CONSTELLATION</text>
-<text x="70" y="157" fill="#93a9ce" font-family="Segoe UI,Arial,sans-serif" font-size="16">DEPENDENCY GRAPH · LIVE INVENTORY · e350e38a0813fb6f</text>
+<text x="70" y="157" fill="#93a9ce" font-family="Segoe UI,Arial,sans-serif" font-size="16">DEPENDENCY GRAPH · LIVE INVENTORY · 7eff05473f575df2</text>
 <text x="1390" y="90" fill="#d9e7ff" font-family="Segoe UI,Arial,sans-serif" font-size="18" text-anchor="end">12 CAPABILITY NODES</text>
-<text x="1390" y="120" fill="#35f2b4" font-family="Segoe UI,Arial,sans-serif" font-size="17" text-anchor="end">2 TESTED</text>
-<text x="1390" y="148" fill="#ffc857" font-family="Segoe UI,Arial,sans-serif" font-size="17" text-anchor="end">5 TESTING</text>
+<text x="1390" y="120" fill="#35f2b4" font-family="Segoe UI,Arial,sans-serif" font-size="17" text-anchor="end">5 TESTED</text>
+<text x="1390" y="148" fill="#ffc857" font-family="Segoe UI,Arial,sans-serif" font-size="17" text-anchor="end">6 TESTING</text>
 <line x1="70" y1="180" x2="1510" y2="180" stroke="#4676bd" stroke-opacity=".5"/>
 <text x="80" y="210" fill="#a9c8ff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">FOUNDATION</text>
 <text x="80" y="232" fill="#617aa5" font-family="Segoe UI,Arial,sans-serif" font-size="12">core and authority</text>
@@ -58,13 +58,13 @@
 <text x="358" y="331" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">20/20 QA</text>
 </g>
 <g class="node" id="node-policy-safety">
-<rect x="80" y="375" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
-<rect x="98" y="392" width="8" height="70" rx="4" fill="#ffc857" filter="url(#glow)"/>
+<rect x="80" y="375" width="300" height="118" rx="14" fill="url(#panel)" stroke="#35f2b4" stroke-width="2" stroke-opacity=".9"/>
+<rect x="98" y="392" width="8" height="70" rx="4" fill="#35f2b4" filter="url(#glow)"/>
 <text x="123" y="408" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">Policy &amp; safety</text>
 <text x="123" y="431" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12">authority · denial · confirmation</text>
-<rect x="123" y="461" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
-<text x="183" y="476" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
-<text x="358" y="476" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">20/40 QA</text>
+<rect x="123" y="461" width="120" height="22" rx="11" fill="#35f2b4" fill-opacity=".14" stroke="#35f2b4" stroke-opacity=".55"/>
+<text x="183" y="476" fill="#35f2b4" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTED</text>
+<text x="358" y="476" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">40/40 QA</text>
 </g>
 <g class="node" id="node-developer-agent">
 <rect x="460" y="230" width="300" height="118" rx="14" fill="url(#panel)" stroke="#35f2b4" stroke-width="2" stroke-opacity=".9"/>
@@ -82,25 +82,25 @@
 <text x="503" y="431" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12">role · catalog · local-first</text>
 <rect x="503" y="461" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
 <text x="563" y="476" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
-<text x="738" y="476" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">10/40 QA</text>
+<text x="738" y="476" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">20/40 QA</text>
 </g>
 <g class="node" id="node-workspace-git">
-<rect x="460" y="520" width="300" height="118" rx="14" fill="url(#panel)" stroke="#6ca8ff" stroke-width="2" stroke-opacity=".9"/>
-<rect x="478" y="537" width="8" height="70" rx="4" fill="#6ca8ff" filter="url(#glow)"/>
+<rect x="460" y="520" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
+<rect x="478" y="537" width="8" height="70" rx="4" fill="#ffc857" filter="url(#glow)"/>
 <text x="503" y="553" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">Workspace &amp; Git</text>
 <text x="503" y="576" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12"><tspan x="503" dy="0">scope · worktree · commit ·</tspan><tspan x="503" dy="14">migration</tspan></text>
-<rect x="503" y="606" width="120" height="22" rx="11" fill="#6ca8ff" fill-opacity=".14" stroke="#6ca8ff" stroke-opacity=".55"/>
-<text x="563" y="621" fill="#6ca8ff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">NOT TESTED</text>
-<text x="738" y="621" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">0/20 QA</text>
+<rect x="503" y="606" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
+<text x="563" y="621" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
+<text x="738" y="621" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">10/20 QA</text>
 </g>
 <g class="node" id="node-recovery-ops">
-<rect x="840" y="230" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
-<rect x="858" y="247" width="8" height="70" rx="4" fill="#ffc857" filter="url(#glow)"/>
+<rect x="840" y="230" width="300" height="118" rx="14" fill="url(#panel)" stroke="#35f2b4" stroke-width="2" stroke-opacity=".9"/>
+<rect x="858" y="247" width="8" height="70" rx="4" fill="#35f2b4" filter="url(#glow)"/>
 <text x="883" y="263" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="18.4169" font-weight="700">Recovery &amp; operations</text>
 <text x="883" y="286" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12">pause · resume · restart · journal</text>
-<rect x="883" y="316" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
-<text x="943" y="331" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
-<text x="1118" y="331" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">26/36 QA</text>
+<rect x="883" y="316" width="120" height="22" rx="11" fill="#35f2b4" fill-opacity=".14" stroke="#35f2b4" stroke-opacity=".55"/>
+<text x="943" y="331" fill="#35f2b4" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTED</text>
+<text x="1118" y="331" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">36/36 QA</text>
 </g>
 <g class="node" id="node-ui-desktop">
 <rect x="840" y="375" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
@@ -109,7 +109,7 @@
 <text x="883" y="431" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12">WDUi · UIA · Tyr · target effect</text>
 <rect x="883" y="461" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
 <text x="943" y="476" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
-<text x="1118" y="476" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">10/160 QA</text>
+<text x="1118" y="476" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">100/160 QA</text>
 </g>
 <g class="node" id="node-credentials-providers">
 <rect x="840" y="520" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
@@ -118,34 +118,34 @@
 <text x="883" y="576" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12">allowlist · cost · privacy · fallback</text>
 <rect x="883" y="606" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
 <text x="943" y="621" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
-<text x="1118" y="621" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">10/40 QA</text>
+<text x="1118" y="621" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">30/40 QA</text>
 </g>
 <g class="node" id="node-setup-migration">
-<rect x="840" y="665" width="300" height="118" rx="14" fill="url(#panel)" stroke="#6ca8ff" stroke-width="2" stroke-opacity=".9"/>
-<rect x="858" y="682" width="8" height="70" rx="4" fill="#6ca8ff" filter="url(#glow)"/>
+<rect x="840" y="665" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
+<rect x="858" y="682" width="8" height="70" rx="4" fill="#ffc857" filter="url(#glow)"/>
 <text x="883" y="698" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">Setup &amp; migration</text>
 <text x="883" y="721" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12"><tspan x="883" dy="0">pairing · rollback · service</tspan><tspan x="883" dy="14">hand-off</tspan></text>
-<rect x="883" y="751" width="120" height="22" rx="11" fill="#6ca8ff" fill-opacity=".14" stroke="#6ca8ff" stroke-opacity=".55"/>
-<text x="943" y="766" fill="#6ca8ff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">NOT TESTED</text>
-<text x="1118" y="766" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">0/62 QA</text>
+<rect x="883" y="751" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
+<text x="943" y="766" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
+<text x="1118" y="766" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">22/62 QA</text>
 </g>
 <g class="node" id="node-evidence-closeout">
-<rect x="840" y="810" width="300" height="118" rx="14" fill="url(#panel)" stroke="#6ca8ff" stroke-width="2" stroke-opacity=".9"/>
-<rect x="858" y="827" width="8" height="70" rx="4" fill="#6ca8ff" filter="url(#glow)"/>
+<rect x="840" y="810" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ffc857" stroke-width="2" stroke-opacity=".9"/>
+<rect x="858" y="827" width="8" height="70" rx="4" fill="#ffc857" filter="url(#glow)"/>
 <text x="883" y="843" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">Evidence &amp; closeout</text>
 <text x="883" y="866" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12"><tspan x="883" dy="0">receipt · semantic oracle ·</tspan><tspan x="883" dy="14">publication</tspan></text>
-<rect x="883" y="896" width="120" height="22" rx="11" fill="#6ca8ff" fill-opacity=".14" stroke="#6ca8ff" stroke-opacity=".55"/>
-<text x="943" y="911" fill="#6ca8ff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">NOT TESTED</text>
-<text x="1118" y="911" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">0/30 QA</text>
+<rect x="883" y="896" width="120" height="22" rx="11" fill="#ffc857" fill-opacity=".14" stroke="#ffc857" stroke-opacity=".55"/>
+<text x="943" y="911" fill="#ffc857" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTING</text>
+<text x="1118" y="911" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">20/30 QA</text>
 </g>
 <g class="node" id="node-plugin-extensions">
-<rect x="1220" y="230" width="300" height="118" rx="14" fill="url(#panel)" stroke="#6ca8ff" stroke-width="2" stroke-opacity=".9"/>
-<rect x="1238" y="247" width="8" height="70" rx="4" fill="#6ca8ff" filter="url(#glow)"/>
+<rect x="1220" y="230" width="300" height="118" rx="14" fill="url(#panel)" stroke="#35f2b4" stroke-width="2" stroke-opacity=".9"/>
+<rect x="1238" y="247" width="8" height="70" rx="4" fill="#35f2b4" filter="url(#glow)"/>
 <text x="1263" y="263" fill="#f4f8ff" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">Plugins &amp; extensions</text>
 <text x="1263" y="286" fill="#9fb5d8" font-family="Segoe UI,Arial,sans-serif" font-size="12">admission · MCP · isolation</text>
-<rect x="1263" y="316" width="120" height="22" rx="11" fill="#6ca8ff" fill-opacity=".14" stroke="#6ca8ff" stroke-opacity=".55"/>
-<text x="1323" y="331" fill="#6ca8ff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">NOT TESTED</text>
-<text x="1498" y="331" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">0/10 QA</text>
+<rect x="1263" y="316" width="120" height="22" rx="11" fill="#35f2b4" fill-opacity=".14" stroke="#35f2b4" stroke-opacity=".55"/>
+<text x="1323" y="331" fill="#35f2b4" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TESTED</text>
+<text x="1498" y="331" fill="#d9e7ff" text-anchor="end" font-family="Consolas,monospace" font-size="13">10/10 QA</text>
 </g>
 <g class="node" id="node-cad-3d">
 <rect x="1220" y="375" width="300" height="118" rx="14" fill="url(#panel)" stroke="#ff5f8f" stroke-width="2" stroke-opacity=".9"/>
