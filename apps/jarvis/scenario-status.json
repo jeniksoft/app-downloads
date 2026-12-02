@@ -7147,12 +7147,12 @@
     ]
   },
   "runtime_schema": "jarvis.scenario-public-projection.v1",
-  "generated_utc": "2026-12-02T09:12:10Z",
+  "generated_utc": "2026-12-02T09:25:50Z",
   "freshness": {
     "attested_by_runtime": true,
     "canonical_ledger": true,
     "catalog_source_revision": "7eff05473f575df2b94cb50bd0c356df93f54ccec0b36e01fb36aed32436fe26",
-    "evidence_ledger_sha256": "6412243bfeb8ae5b8edbb2786cd6c6d32387a57bcf4e9c4a0b46b41882547b78",
+    "evidence_ledger_sha256": "e248b3b23fe9aabcc43e1d865fa657c8f4d133a72f6521910fab243d6e27722b",
     "ledger_generated_utc": "2026-12-01T20:17:14Z",
     "ledger_source_matches_catalog": false,
     "ledger_source_revision": "f10cb4775",

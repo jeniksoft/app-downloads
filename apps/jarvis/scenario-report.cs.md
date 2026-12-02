@@ -14,7 +14,7 @@
 | Ovlivněné změnou závislostí | 0 |
 | Další položka scheduleru | `F450` |
 | Otisk zdrojové revize | `7eff05473f575df2b94cb50bd0c356df93f54ccec0b36e01fb36aed32436fe26` |
-| SHA-256 evidence ledgeru | `6412243bfeb8ae5b8edbb2786cd6c6d32387a57bcf4e9c4a0b46b41882547b78` |
+| SHA-256 evidence ledgeru | `e248b3b23fe9aabcc43e1d865fa657c8f4d133a72f6521910fab243d6e27722b` |
 | Zdrojová revize evidence ledgeru | `f10cb4775` |
 | Vztah zdroje a evidence | zaznamenané rozšíření/změna katalogu; kanonická evidence zachována |
 
