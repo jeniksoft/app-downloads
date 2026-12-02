@@ -12,6 +12,7 @@ from typing import Any
 
 STATUS_ORDER = ("PASS", "NOT_RUN", "FAIL", "UNKNOWN", "DIRTY")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def read_status(path: Path) -> dict[str, Any]:
@@ -23,6 +24,49 @@ def read_status(path: Path) -> dict[str, Any]:
         raise ValueError("scenario-status is missing status counts")
     if not isinstance(data.get("blocks"), list):
         raise ValueError("scenario-status is missing blocks")
+    freshness = data.get("freshness")
+    if not isinstance(freshness, dict):
+        raise ValueError("scenario-status is missing runtime freshness attestation")
+    if freshness.get("schema") != "jarvis.scenario-public-freshness.v1":
+        raise ValueError("scenario-status has unsupported freshness schema")
+    if freshness.get("attested_by_runtime") is not True:
+        raise ValueError("scenario-status is not attested by the deterministic runtime")
+    if freshness.get("canonical_ledger") is not True:
+        raise ValueError("scenario-status was not exported from the canonical evidence ledger")
+    source_revision = str(data.get("source_revision", ""))
+    if freshness.get("catalog_source_revision") != source_revision or not source_revision:
+        raise ValueError("scenario-status catalog fingerprint is not bound to the snapshot")
+    ledger_digest = str(freshness.get("evidence_ledger_sha256", ""))
+    if not HEX64_RE.fullmatch(ledger_digest):
+        raise ValueError("scenario-status is missing the evidence-ledger SHA-256")
+    if not isinstance(data.get("generated_utc"), str) or not data["generated_utc"].strip():
+        raise ValueError("scenario-status is missing generated_utc")
+    total = int(data.get("total_scenarios", -1))
+    if total < 0 or sum(int(counts[status]) for status in STATUS_ORDER) != total:
+        raise ValueError("scenario-status counts do not add up to total_scenarios")
+    scenarios = data.get("scenarios")
+    if not isinstance(scenarios, list) or len(scenarios) != total:
+        raise ValueError("scenario-status scenario projection does not match total_scenarios")
+    scenario_ids = [str(item.get("id", "")) for item in scenarios if isinstance(item, dict)]
+    if len(scenario_ids) != total or len(set(scenario_ids)) != total:
+        raise ValueError("scenario-status contains duplicate or malformed scenario IDs")
+    expected_passed = [item_id for item_id, item in zip(scenario_ids, scenarios) if item.get("status") == "PASS"]
+    if data.get("passed_scenarios") != expected_passed:
+        raise ValueError("scenario-status passed_scenarios is not bound to the scenario projection")
+    block_total = 0
+    for block in data["blocks"]:
+        if not isinstance(block, dict) or not isinstance(block.get("status_counts"), dict):
+            raise ValueError("scenario-status contains a malformed block")
+        block_counts = block["status_counts"]
+        if any(status not in block_counts for status in STATUS_ORDER):
+            raise ValueError("scenario-status block is missing status counts")
+        if sum(int(block_counts[status]) for status in STATUS_ORDER) != int(block.get("total", -1)):
+            raise ValueError("scenario-status block counts do not add up")
+        if int(block.get("passed", -1)) != int(block_counts["PASS"]):
+            raise ValueError("scenario-status block passed count is not bound to its counts")
+        block_total += int(block["total"])
+    if block_total != total:
+        raise ValueError("scenario-status block totals do not match total_scenarios")
     return data
 
 
@@ -60,6 +104,19 @@ def render_report(status: dict[str, Any], *, english: bool, as_of: str) -> str:
     dirty = int(counts["DIRTY"])
     source_revision = str(status.get("source_revision", "Unknown"))
     next_scenario = str(status.get("next_scenario") or "none")
+    freshness = status.get("freshness", {})
+    ledger_source_revision = str(freshness.get("ledger_source_revision") or "Unknown")
+    ledger_digest = str(freshness.get("evidence_ledger_sha256") or "Unknown")
+    source_alignment = (
+        "aligned"
+        if freshness.get("ledger_source_matches_catalog") is True
+        else "catalog extension/change recorded; canonical evidence retained"
+    )
+    source_alignment_cs = (
+        "svázané"
+        if freshness.get("ledger_source_matches_catalog") is True
+        else "zaznamenané rozšíření/změna katalogu; kanonická evidence zachována"
+    )
     if english:
         lines = [
             "# Jarvis single-computer scenario evidence report",
@@ -78,6 +135,9 @@ def render_report(status: dict[str, Any], *, english: bool, as_of: str) -> str:
             f"| Impacted by dependency change | {dirty} |",
             f"| Next scheduler item | `{next_scenario}` |",
             f"| Source revision fingerprint | `{source_revision}` |",
+            f"| Evidence ledger SHA-256 | `{ledger_digest}` |",
+            f"| Evidence ledger source revision | `{ledger_source_revision}` |",
+            f"| Source/evidence relation | {source_alignment} |",
             "",
             "A scenario is marked PASS only after route, result, durable events or receipt, target effect, read-back and semantic verification. For model-backed scenarios, a cloud-model pass is provisional: the same scenario must also pass through the local-model route before it is considered complete. Local-only execution remains a required compatibility path.",
             "",
@@ -104,6 +164,9 @@ def render_report(status: dict[str, Any], *, english: bool, as_of: str) -> str:
             f"| Ovlivněné změnou závislostí | {dirty} |",
             f"| Další položka scheduleru | `{next_scenario}` |",
             f"| Otisk zdrojové revize | `{source_revision}` |",
+            f"| SHA-256 evidence ledgeru | `{ledger_digest}` |",
+            f"| Zdrojová revize evidence ledgeru | `{ledger_source_revision}` |",
+            f"| Vztah zdroje a evidence | {source_alignment_cs} |",
             "",
             "Scénář je PASS až po ověření route, result, durable events nebo receipt, skutečného účinku cíle, read-backu a sémantické kontroly. U scénářů s modelem je průchod cloudovým modelem pouze předběžný: stejný scénář musí projít i lokální cestou. Lokální běh zůstává povinnou kompatibilitní cestou.",
             "",

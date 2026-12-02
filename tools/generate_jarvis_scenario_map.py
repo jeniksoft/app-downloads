@@ -109,7 +109,7 @@ def build_snapshot(inventory: dict[str, Any]) -> dict[str, Any]:
         })
 
     next_scenario = next((item["id"] for item in scenarios if item["status"] != "PASS"), None)
-    return {
+    snapshot = {
         "schema": "maunder.jarvis.single-computer-scenario-status.v1",
         "source_revision": str(inventory.get("source_revision", "unknown")),
         "live_inventory_used": True,
@@ -124,6 +124,16 @@ def build_snapshot(inventory: dict[str, Any]) -> dict[str, Any]:
             "excludes": ["prompt", "evidence paths", "workspace paths", "model output", "host identifiers"],
         },
     }
+    # Preserve the deterministic runtime's freshness attestation when the
+    # public map is regenerated from its sanitized projection.  Older/manual
+    # inventories intentionally remain buildable for tooling tests, but the
+    # report generator rejects their resulting status until a fresh runtime
+    # export supplies this attestation.
+    for key in ("runtime_schema", "generated_utc", "freshness"):
+        value = inventory.get(key)
+        if value is not None:
+            snapshot[key] = value
+    return snapshot
 
 
 def esc(value: Any) -> str:
@@ -230,8 +240,10 @@ The machine-readable snapshot is [`scenario-status.json`](scenario-status.json),
 and the regularly refreshed evidence table is [`scenario-report.md`](scenario-report.md).
 It contains only scenario IDs, statuses and ten-scenario blocks; prompts,
 evidence paths, workspace paths, model output and host identifiers are excluded.
-Source revision: `{snapshot['source_revision']}`. This is QA progress, not a
-release-readiness claim.
+Source revision: `{snapshot['source_revision']}`. Export the snapshot from the
+canonical scenario runtime's `public` command before regenerating this map and
+report; legacy snapshots without the runtime freshness attestation are
+rejected. This is QA progress, not a release-readiness claim.
 <!-- JARVIS_SCENARIO_MAP_END -->"""
     return f"""<!-- JARVIS_SCENARIO_MAP_BEGIN -->
 ## QA mapa single-computer scénářů
@@ -252,8 +264,10 @@ Strojově čitelný snímek je [`scenario-status.json`](scenario-status.json) a
 pravidelně obnovovaná tabulka důkazů je [`scenario-report.cs.md`](scenario-report.cs.md).
 Obsahuje pouze ID scénářů, jejich stav a bloky po deseti; zadání, cesty k
 důkazům, pracovní cesty, výstup modelu ani identita hosta se nezveřejňují.
-Zdrojová revize: `{snapshot['source_revision']}`. Jde o QA postup, nikoli o
-prohlášení připravenosti k vydání.
+Zdrojová revize: `{snapshot['source_revision']}`. Snímek nejdřív exportuj
+příkazem `public` kanonického scénářového runtime a teprve potom obnov mapu a
+report; staré snímky bez runtime otisku čerstvosti se odmítnou. Jde o QA
+postup, nikoli o prohlášení připravenosti k vydání.
 <!-- JARVIS_SCENARIO_MAP_END -->"""
 
 
