@@ -49,6 +49,23 @@ class ScenarioMapTests(unittest.TestCase):
         self.assertEqual(snapshot["blocks"][0]["id"], "F100-F109")
         self.assertEqual(snapshot["scenarios"][0], {"id": "F100", "status": "PASS", "block": "F100-F109"})
 
+    def test_runtime_freshness_attestation_survives_map_regeneration(self) -> None:
+        freshness = {
+            "schema": "jarvis.scenario-public-freshness.v1",
+            "attested_by_runtime": True,
+            "canonical_ledger": True,
+            "catalog_source_revision": "revision",
+            "evidence_ledger_sha256": "b" * 64,
+        }
+        snapshot = generator.build_snapshot({
+            "source_revision": "revision",
+            "generated_utc": "2026-12-02T09:00:00Z",
+            "freshness": freshness,
+            "scenarios": [{"id": "F00", "status": "PASS"}],
+        })
+        self.assertEqual(snapshot["freshness"], freshness)
+        self.assertEqual(snapshot["generated_utc"], "2026-12-02T09:00:00Z")
+
     def test_readme_sections_point_to_bounded_graph_pages_and_report(self) -> None:
         scenario = generator.scenario_readme_section(
             generator.build_snapshot({
