@@ -14,7 +14,7 @@
 | Impacted by dependency change | 0 |
 | Next scheduler item | `F450` |
 | Source revision fingerprint | `7eff05473f575df2b94cb50bd0c356df93f54ccec0b36e01fb36aed32436fe26` |
-| Evidence ledger SHA-256 | `6412243bfeb8ae5b8edbb2786cd6c6d32387a57bcf4e9c4a0b46b41882547b78` |
+| Evidence ledger SHA-256 | `e248b3b23fe9aabcc43e1d865fa657c8f4d133a72f6521910fab243d6e27722b` |
 | Evidence ledger source revision | `f10cb4775` |
 | Source/evidence relation | catalog extension/change recorded; canonical evidence retained |
 
