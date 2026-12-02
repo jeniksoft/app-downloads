@@ -49,6 +49,19 @@ class ScenarioMapTests(unittest.TestCase):
         self.assertEqual(snapshot["blocks"][0]["id"], "F100-F109")
         self.assertEqual(snapshot["scenarios"][0], {"id": "F100", "status": "PASS", "block": "F100-F109"})
 
+    def test_readme_sections_point_to_bounded_graph_pages_and_report(self) -> None:
+        scenario = generator.scenario_readme_section(
+            generator.build_snapshot({
+                "source_revision": "test-revision",
+                "scenarios": [{"id": "F00", "status": "PASS"}],
+            }),
+            english=True,
+        )
+        graphs = generator.roadmap_graphs_section(english=True)
+        self.assertIn("scenario-report.md", scenario)
+        self.assertIn("visuals/roadmap-graphs.md", graphs)
+        self.assertNotIn("visuals/roadmap-editions.svg).", graphs)
+
 
 if __name__ == "__main__":
     unittest.main()
