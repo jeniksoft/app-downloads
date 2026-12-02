@@ -38,16 +38,16 @@
       "layer": "foundation",
       "observed_scenarios": 40,
       "order": 1,
-      "passed_scenarios": 20,
+      "passed_scenarios": 40,
       "planned_scenarios": 40,
       "scenario_blocks": [
         "F30-F39",
         "F76-F85",
         "F120-F139"
       ],
-      "status": "TESTING",
-      "status_color": "#ffc857",
-      "status_label_cs": "TESTUJE SE",
+      "status": "TESTED",
+      "status_color": "#35f2b4",
+      "status_label_cs": "OVĚŘENO",
       "subtitle_cs": "autorita · zamítnutí · potvrzení",
       "subtitle_en": "authority · denial · confirmation"
     },
@@ -92,7 +92,7 @@
       "layer": "agent",
       "observed_scenarios": 40,
       "order": 1,
-      "passed_scenarios": 10,
+      "passed_scenarios": 20,
       "planned_scenarios": 40,
       "scenario_blocks": [
         "F55-F64",
@@ -119,7 +119,7 @@
       "layer": "operations",
       "observed_scenarios": 36,
       "order": 0,
-      "passed_scenarios": 26,
+      "passed_scenarios": 36,
       "planned_scenarios": 36,
       "scenario_blocks": [
         "F44-F54",
@@ -127,9 +127,9 @@
         "F60-F69",
         "F150-F159"
       ],
-      "status": "TESTING",
-      "status_color": "#ffc857",
-      "status_label_cs": "TESTUJE SE",
+      "status": "TESTED",
+      "status_color": "#35f2b4",
+      "status_label_cs": "OVĚŘENO",
       "subtitle_cs": "pozastavení · pokračování · restart · deník",
       "subtitle_en": "pause · resume · restart · journal"
     },
@@ -146,15 +146,15 @@
       "layer": "agent",
       "observed_scenarios": 20,
       "order": 2,
-      "passed_scenarios": 0,
+      "passed_scenarios": 10,
       "planned_scenarios": 20,
       "scenario_blocks": [
         "F190-F199",
         "F470-F479"
       ],
-      "status": "NOT_TESTED",
-      "status_color": "#6ca8ff",
-      "status_label_cs": "NEOTESTOVÁNO",
+      "status": "TESTING",
+      "status_color": "#ffc857",
+      "status_label_cs": "TESTUJE SE",
       "subtitle_cs": "rozsah · pracovní strom · commit · migrace",
       "subtitle_en": "scope · worktree · commit · migration"
     },
@@ -172,7 +172,7 @@
       "layer": "operations",
       "observed_scenarios": 160,
       "order": 1,
-      "passed_scenarios": 10,
+      "passed_scenarios": 100,
       "planned_scenarios": 160,
       "scenario_blocks": [
         "F70-F79",
@@ -201,7 +201,7 @@
       "layer": "operations",
       "observed_scenarios": 40,
       "order": 2,
-      "passed_scenarios": 10,
+      "passed_scenarios": 30,
       "planned_scenarios": 40,
       "scenario_blocks": [
         "F80-F89",
@@ -229,7 +229,7 @@
       "layer": "operations",
       "observed_scenarios": 62,
       "order": 3,
-      "passed_scenarios": 0,
+      "passed_scenarios": 22,
       "planned_scenarios": 62,
       "scenario_blocks": [
         "F98-F99",
@@ -238,9 +238,9 @@
         "F500-F529",
         "F620-F629"
       ],
-      "status": "NOT_TESTED",
-      "status_color": "#6ca8ff",
-      "status_label_cs": "NEOTESTOVÁNO",
+      "status": "TESTING",
+      "status_color": "#ffc857",
+      "status_label_cs": "TESTUJE SE",
       "subtitle_cs": "párování · návrat · předání služby",
       "subtitle_en": "pairing · rollback · service hand-off"
     },
@@ -259,16 +259,16 @@
       "layer": "operations",
       "observed_scenarios": 30,
       "order": 4,
-      "passed_scenarios": 0,
+      "passed_scenarios": 20,
       "planned_scenarios": 30,
       "scenario_blocks": [
         "F260-F269",
         "F390-F399",
         "F640-F649"
       ],
-      "status": "NOT_TESTED",
-      "status_color": "#6ca8ff",
-      "status_label_cs": "NEOTESTOVÁNO",
+      "status": "TESTING",
+      "status_color": "#ffc857",
+      "status_label_cs": "TESTUJE SE",
       "subtitle_cs": "potvrzení · sémantický test · zveřejnění",
       "subtitle_en": "receipt · semantic oracle · publication"
     },
@@ -286,14 +286,14 @@
       "layer": "frontier",
       "observed_scenarios": 10,
       "order": 0,
-      "passed_scenarios": 0,
+      "passed_scenarios": 10,
       "planned_scenarios": 10,
       "scenario_blocks": [
         "F200-F209"
       ],
-      "status": "NOT_TESTED",
-      "status_color": "#6ca8ff",
-      "status_label_cs": "NEOTESTOVÁNO",
+      "status": "TESTED",
+      "status_color": "#35f2b4",
+      "status_label_cs": "OVĚŘENO",
       "subtitle_cs": "přijetí · MCP · izolace",
       "subtitle_en": "admission · MCP · isolation"
     },
@@ -325,11 +325,11 @@
   "note_cs": "Stav TESTED je podložený důkazy a neznamená přijetí vydání.",
   "schema": "maunder.jarvis.capability-status.v1",
   "source_definition": "apps/jarvis/capability-map.json",
-  "source_revision": "e350e38a0813fb6f6abf15895acb977e8005ef83333e606c38fa5ead142b77f5",
+  "source_revision": "7eff05473f575df2b94cb50bd0c356df93f54ccec0b36e01fb36aed32436fe26",
   "status_counts": {
     "NOT_IMPLEMENTED": 1,
-    "NOT_TESTED": 4,
-    "TESTED": 2,
-    "TESTING": 5
+    "NOT_TESTED": 0,
+    "TESTED": 5,
+    "TESTING": 6
   }
 }

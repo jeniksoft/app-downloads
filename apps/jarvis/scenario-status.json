@@ -7143,11 +7143,12 @@
       "evidence paths",
       "workspace paths",
       "model output",
-      "host identifiers"
+      "host identifiers",
+      "process identifiers"
     ]
   },
   "runtime_schema": "jarvis.scenario-public-projection.v1",
-  "generated_utc": "2026-12-02T09:25:50Z",
+  "generated_utc": "2026-12-02T09:37:32Z",
   "freshness": {
     "attested_by_runtime": true,
     "canonical_ledger": true,
