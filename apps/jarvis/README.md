@@ -30,30 +30,26 @@ Jarvis is intended exclusively for adults aged 18 and over. If you are under
 18, do not use Jarvis.
 
 <!-- JARVIS_IMPLEMENTATION_PROGRESS_BEGIN -->
-## Jarvis Personal: implementation roadmap status
+## Jarvis Personal: stav implementace z roadmapy
 
-**796 / 951 = 83.70% with implementation evidence**
+**796 / 1003 = 79.36 % s implementační evidencí**
 
-Implementation evidence counts `verified`, `implemented-unverified` and
-`release-ready` slices. `implemented-unverified` is not verification or release
-acceptance. Retired weighted progress views are not displayed here.
+Všechny vrcholové i vnořené řezy mají stejnou váhu. Implementační evidence počítá stavy verified, implemented-unverified a release-ready; implemented-unverified není ověření ani release acceptance. Staré vážené evidenční přehledy se nezobrazují.
 
-| Roadmap group | With implementation evidence / total |
+| Roadmapová skupina | S implementační evidencí / celkem |
 | --- | ---: |
-| Platform foundations | 55 / 55 |
-| Runtime core | 64 / 64 |
+| Platformní základy | 55 / 55 |
+| Jádro runtime | 64 / 64 |
 | Personal 1.0.0 | 144 / 149 |
-| Optional tracks | 138 / 166 |
+| Volitelné tratě | 138 / 167 |
 | Teams | 70 / 70 |
 | Enterprise | 63 / 63 |
-| Cross-cutting capability tracks | 262 / 384 |
+| Průřezové capability tratě | 262 / 435 |
 
-Status: 499 verified, 297 implemented-unverified, 0 release-ready,
-4 in-progress, 149 architecture-only, 2 deferred.
+Stav: 499 verified, 297 implemented-unverified, 0 release-ready, 5 in-progress, 200 architecture-only, 2 deferred.
 
-This number is **not** production readiness, live QA or release acceptance.
-The [detailed snapshot](progress.json) may contain older QA fields using a
-different methodology.
+Toto číslo NENÍ produkční připravenost, živé QA ani release akceptace. [Detailní snapshot](progress.json) může obsahovat historická QA pole s jinou metodikou.
+
 <!-- JARVIS_IMPLEMENTATION_PROGRESS_END -->
 
 <!-- JARVIS_CAPABILITY_MAP_BEGIN -->
