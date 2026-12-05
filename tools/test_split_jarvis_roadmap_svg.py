@@ -44,6 +44,43 @@ class RoadmapSplitTests(unittest.TestCase):
         self.assertEqual(len(outputs), 1)
         self.assertIn("provenance", outputs[0][1])
 
+    def test_extract_chapters_with_inline_node_descriptions(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "roadmap.svg"
+            source.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">'
+                '<style>.background{fill:white}</style>'
+                '<rect class="roadmap-group-header" x="0" y="0" width="100" height="10"/>'
+                '<text class="label" x="2" y="8">Test area</text>'
+                '<rect data-source-chapter-id="T0" x="0" y="20" width="100" height="10">'
+                '<title>Zdrojový název kapitoly: T0 — Test chapter</title></rect>'
+                '<text class="small" x="80.0" y="25">Uzel T0 — Chapter description.</text>'
+                '<text class="small" x="1420.0" y="25">1/1 s implementační evidencí · 1 ověřeno · Ověřeno</text>'
+                '<rect class="roadmap-item-row" x="0" y="30" width="100" height="20">'
+                '<title>Technický podklad řezu: test-source</title></rect>'
+                '<g class="report-icon report-icon-complete" aria-label="Ověřeno: hotovo"/>'
+                '<text class="label" x="2" y="40">T0.1</text>'
+                '<text class="small" x="168.0" y="40">Node description.</text>'
+                '<text class="small" x="1420.0" y="40">Ověřeno</text>'
+                '</svg>',
+                encoding="utf-8",
+            )
+            chapters, legend = splitter.extract_chapters(source, page_height=100)
+            markdown = splitter._chapter_markdown(
+                chapters[0],
+                chapter_number=1,
+                chapter_total=1,
+                legend=legend,
+            )
+        self.assertEqual(len(chapters), 1)
+        self.assertEqual(chapters[0].area, "Test area")
+        self.assertEqual(chapters[0].title, "Test chapter")
+        self.assertEqual(chapters[0].description, "Chapter description.")
+        self.assertEqual(chapters[0].nodes[0].node_id, "T0.1")
+        self.assertEqual(chapters[0].nodes[0].source, "test-source")
+        self.assertIn("## Legenda stavů", markdown)
+        self.assertIn("Node description.", markdown)
+
 
 if __name__ == "__main__":
     unittest.main()

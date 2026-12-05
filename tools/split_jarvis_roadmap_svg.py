@@ -15,8 +15,8 @@ import copy
 import math
 import re
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -26,6 +26,46 @@ DEFAULT_PAGE_HEIGHT = 1000
 DEFAULT_OVERLAP = 30
 DEFAULT_CONTENT_Y_SCALE = 1.1
 PREVIEW_DIRECTORY_NAME = "roadmap-pages"
+CHAPTER_DIRECTORY_NAME = "roadmap-chapters"
+CHAPTER_INDEX_NAME = "roadmap-chapters.md"
+
+STATUS_SYMBOLS = {
+    "report-icon-complete": "✅",
+    "report-icon-evidence": "📄",
+    "report-icon-progress": "🕒",
+    "report-icon-planned": "❔",
+    "report-icon-blocked": "❌",
+}
+
+FALLBACK_STATUS_LEGEND = (
+    ("✅", "Ověřeno", "Ověřený stav; ověřovací brána byla uzavřena."),
+    ("📄", "Implementováno – neověřeno", "Implementace je uvedená, ale ověřovací brána ještě není uzavřená."),
+    ("🕒", "Rozpracováno", "Práce pokračuje; stav není uzavřený."),
+    ("❔", "Architektura", "Jde o architektonický plán; implementace ještě není deklarovaná."),
+    ("❌", "Blokováno", "Stav je odmítnutý nebo blokovaný."),
+)
+
+
+@dataclass(frozen=True)
+class RoadmapNode:
+    node_id: str
+    description: str
+    status: str
+    source: str
+    source_y: float
+
+
+@dataclass(frozen=True)
+class RoadmapChapter:
+    chapter_id: str
+    title: str
+    area: str
+    description: str
+    summary: str
+    status: str
+    source_y: float
+    source_page: int
+    nodes: tuple[RoadmapNode, ...]
 
 # GitHub scales a tall SVG to the width of the preview pane.  The source
 # roadmap was designed for a much larger canvas, so its 12px body text becomes
@@ -93,6 +133,190 @@ def element_y_range(element: ET.Element) -> tuple[float, float] | None:
 
 def _intersects(bounds: tuple[float, float] | None, start: float, end: float) -> bool:
     return bounds is None or bounds[1] >= start and bounds[0] <= end
+
+
+def _element_text(element: ET.Element) -> str:
+    return " ".join("".join(element.itertext()).split())
+
+
+def _class_tokens(element: ET.Element) -> set[str]:
+    return set((element.get("class") or "").split())
+
+
+def _child_title(element: ET.Element) -> str:
+    return next(
+        (_element_text(child) for child in element if _tag(child) == "title"),
+        "",
+    )
+
+
+def _strip_prefix(value: str, prefix: str) -> str:
+    return value[len(prefix):].strip() if value.startswith(prefix) else value.strip()
+
+
+def _markdown_cell(value: str) -> str:
+    return " ".join(value.replace("|", "\\|").split())
+
+
+def _status_from_aria(aria_label: str) -> str:
+    return aria_label.split(":", 1)[0].strip()
+
+
+def _status_legend(root: ET.Element) -> tuple[tuple[str, str, str], ...]:
+    """Extract the canonical status legend from the SVG's accessible icons."""
+
+    legend: dict[str, tuple[str, str, str]] = {}
+    for element in root:
+        if _tag(element) != "g":
+            continue
+        icon_class = next(
+            (
+                token
+                for token in _class_tokens(element)
+                if token in STATUS_SYMBOLS
+            ),
+            None,
+        )
+        aria_label = element.get("aria-label", "").strip()
+        if icon_class is None or not aria_label or icon_class in legend:
+            continue
+        label, separator, meaning = aria_label.partition(":")
+        legend[icon_class] = (
+            STATUS_SYMBOLS[icon_class],
+            label.strip() if separator else aria_label,
+            meaning.strip() if separator else aria_label,
+        )
+
+    ordered = [legend[name] for name in STATUS_SYMBOLS if name in legend]
+    if len(ordered) == len(STATUS_SYMBOLS):
+        return tuple(ordered)
+    return FALLBACK_STATUS_LEGEND
+
+
+def _chapter_section_end(children: list[ET.Element], start: int) -> int:
+    for index in range(start + 1, len(children)):
+        element = children[index]
+        if _tag(element) == "rect" and element.get("data-source-chapter-id"):
+            return index
+    return len(children)
+
+
+def _node_from_section(
+    children: list[ET.Element],
+    start: int,
+    end: int,
+) -> RoadmapNode:
+    row = children[start]
+    row_end = end
+    for index in range(start + 1, end):
+        element = children[index]
+        if _tag(element) == "rect" and "roadmap-item-row" in _class_tokens(element):
+            row_end = index
+            break
+
+    node_id = ""
+    description_parts: list[str] = []
+    status = ""
+    aria_label = ""
+    for element in children[start + 1:row_end]:
+        if _tag(element) == "text":
+            value = _element_text(element)
+            x = element.get("x")
+            classes = _class_tokens(element)
+            if "label" in classes and not node_id:
+                node_id = value
+            elif "small" in classes and x == "168.0":
+                description_parts.append(value)
+            elif "small" in classes and x == "1420.0" and not status:
+                status = value
+        elif _tag(element) == "g" and not aria_label:
+            aria_label = element.get("aria-label", "").strip()
+
+    if not status and aria_label:
+        status = _status_from_aria(aria_label)
+    source = _strip_prefix(_child_title(row), "Technický podklad řezu:")
+    return RoadmapNode(
+        node_id=node_id,
+        description=" ".join(description_parts),
+        status=status,
+        source=source,
+        source_y=_number(row.get("y")),
+    )
+
+
+def extract_chapters(
+    source: Path,
+    *,
+    page_height: int = DEFAULT_PAGE_HEIGHT,
+) -> tuple[list[RoadmapChapter], tuple[tuple[str, str, str], ...]]:
+    """Extract chapter and node text from the canonical roadmap SVG."""
+
+    if page_height <= 0:
+        raise ValueError("page_height must be positive")
+    root = ET.parse(source).getroot()
+    children = list(root)
+    chapters: list[RoadmapChapter] = []
+    area = ""
+    area_header_pending = False
+    for index, element in enumerate(children):
+        element_classes = _class_tokens(element)
+        if _tag(element) == "rect" and "roadmap-group-header" in element_classes:
+            area_header_pending = True
+            continue
+        if area_header_pending and _tag(element) == "text" and "label" in element_classes:
+            area = _element_text(element)
+            area_header_pending = False
+        if _tag(element) != "rect" or not element.get("data-source-chapter-id"):
+            continue
+
+        chapter_id = element.get("data-source-chapter-id", "")
+        section_end = _chapter_section_end(children, index)
+        section = children[index + 1:section_end]
+        chapter_description = ""
+        summary_parts: list[str] = []
+        nodes: list[RoadmapNode] = []
+        chapter_header_done = False
+        for offset, child in enumerate(section, index + 1):
+            if _tag(child) == "rect" and "roadmap-item-row" in _class_tokens(child):
+                chapter_header_done = True
+                nodes.append(_node_from_section(children, offset, section_end))
+                continue
+            if chapter_header_done:
+                continue
+            if _tag(child) == "text" and child.get("class") == "small":
+                value = _element_text(child)
+                if child.get("x") == "80.0" and not chapter_description:
+                    chapter_description = re.sub(
+                        rf"^Uzel\s+{re.escape(chapter_id)}\s*[—–·:-]\s*",
+                        "",
+                        value,
+                    )
+                elif child.get("x") == "1420.0":
+                    summary_parts.append(value)
+
+        summary = " ".join(summary_parts)
+        status = summary.rsplit("·", 1)[-1].strip() if summary else ""
+        title = _strip_prefix(_child_title(element), "Zdrojový název kapitoly:")
+        title = re.sub(
+            rf"^{re.escape(chapter_id)}\s*[—–·:-]\s*",
+            "",
+            title,
+        )
+        source_y = _number(element.get("y"))
+        chapters.append(
+            RoadmapChapter(
+                chapter_id=chapter_id,
+                title=title,
+                area=area,
+                description=chapter_description,
+                summary=summary,
+                status=status,
+                source_y=source_y,
+                source_page=max(1, int(source_y // page_height) + 1),
+                nodes=tuple(nodes),
+            )
+        )
+    return chapters, _status_legend(root)
 
 
 def _make_text(text: str, *, x: float, y: float, class_name: str = "title") -> ET.Element:
@@ -196,6 +420,103 @@ def _preview_text(svg_name: str, page_number: int, page_count: int) -> str:
     )
 
 
+def _chapter_markdown(
+    chapter: RoadmapChapter,
+    *,
+    chapter_number: int,
+    chapter_total: int,
+    legend: tuple[tuple[str, str, str], ...],
+) -> str:
+    """Render one chapter as readable, accessible Markdown."""
+
+    source_svg = f"roadmap-editions-{chapter.source_page:02d}.svg"
+    source_preview = f"roadmap-pages/roadmap-editions-{chapter.source_page:02d}.md"
+    lines = [
+        f"# {chapter.chapter_id} — {chapter.title}",
+        "",
+        f"- **Oblast:** {_markdown_cell(chapter.area)}",
+        f"- **Popis uzlu:** {_markdown_cell(chapter.description)}",
+        f"- **Stav kapitoly:** {_markdown_cell(chapter.status)}",
+        f"- **Souhrn:** {_markdown_cell(chapter.summary)}",
+        "",
+        f"[Zpět na index kapitol](../{CHAPTER_INDEX_NAME}) · "
+        f"[Čitelný grafický náhled strany {chapter.source_page}](../{source_preview}) · "
+        f"[Zdrojové SVG](../{source_svg})",
+        "",
+        "## Legenda stavů",
+        "",
+        "| Značka | Stav | Význam |",
+        "| --- | --- | --- |",
+    ]
+    lines.extend(
+        f"| {symbol} | {_markdown_cell(label)} | {_markdown_cell(meaning)} |"
+        for symbol, label, meaning in legend
+    )
+    lines.extend(
+        [
+            "",
+            "## Uzly kapitoly",
+            "",
+            f"Počet uzlů v kapitole {chapter.chapter_id}: {len(chapter.nodes)}. "
+            f"Je to kapitola {chapter_number} z {chapter_total}.",
+            "",
+            "| Uzel | Popis | Stav | Technický podklad |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+    if chapter.nodes:
+        lines.extend(
+            f"| {_markdown_cell(node.node_id)} | {_markdown_cell(node.description)} | "
+            f"{_markdown_cell(node.status)} | {_markdown_cell(node.source)} |"
+            for node in chapter.nodes
+        )
+    else:
+        lines.append("| — | Kapitola zatím nemá rozepsané uzly. | — | — |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _chapter_index_text(
+    chapters: list[RoadmapChapter],
+    legend: tuple[tuple[str, str, str], ...],
+) -> str:
+    lines = [
+        "# Kapitoly roadmapy Jarvise",
+        "",
+        "Tento index rozděluje kanonickou roadmapu podle uzlů kapitoly. Každá "
+        "kapitola má vlastní Markdown s legendou, popisem a rozepsanými uzly; "
+        "grafický SVG náhled zůstává dostupný jako zdroj.",
+        "",
+        "## Legenda stavů",
+        "",
+        "| Značka | Stav | Význam |",
+        "| --- | --- | --- |",
+    ]
+    lines.extend(
+        f"| {symbol} | {_markdown_cell(label)} | {_markdown_cell(meaning)} |"
+        for symbol, label, meaning in legend
+    )
+    lines.extend(
+        [
+            "",
+            "## Seznam kapitol",
+            "",
+            "| Oblast | Kapitola | Popis | Stav | Uzly | Markdown |",
+            "| --- | --- | --- | --- | ---: | --- |",
+        ]
+    )
+    for chapter in chapters:
+        lines.append(
+            f"| {_markdown_cell(chapter.area)} | "
+            f"{_markdown_cell(chapter.chapter_id)} — {_markdown_cell(chapter.title)} | "
+            f"{_markdown_cell(chapter.description)} | {_markdown_cell(chapter.status)} | "
+            f"{len(chapter.nodes)} | [{_markdown_cell(chapter.chapter_id)}]("
+            f"{CHAPTER_DIRECTORY_NAME}/{chapter.chapter_id}.md) |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="apps/jarvis/visuals/roadmap-editions.svg")
@@ -224,7 +545,21 @@ def main(argv: list[str] | None = None) -> int:
         )
         for index, (svg_name, _) in enumerate(expected)
     ]
-    all_expected = [*expected, *preview_expected]
+    chapters, legend = extract_chapters(source, page_height=args.page_height)
+    chapter_expected = [
+        (
+            f"{CHAPTER_DIRECTORY_NAME}/{chapter.chapter_id}.md",
+            _chapter_markdown(
+                chapter,
+                chapter_number=index + 1,
+                chapter_total=len(chapters),
+                legend=legend,
+            ),
+        )
+        for index, chapter in enumerate(chapters)
+    ]
+    chapter_index = [(CHAPTER_INDEX_NAME, _chapter_index_text(chapters, legend))]
+    all_expected = [*expected, *preview_expected, *chapter_expected, *chapter_index]
     mismatches = [
         name for name, text in all_expected
         if not (output_dir / name).exists() or (output_dir / name).read_text(encoding="utf-8") != text
