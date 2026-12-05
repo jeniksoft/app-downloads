@@ -30,7 +30,7 @@ class RoadmapSplitTests(unittest.TestCase):
             self.assertIn("viewBox", root.attrib)
             self.assertIn("Roadmap page", "".join(root.itertext()))
             self.assertIn(".small { font-size: 16px; }", "".join(root.itertext()))
-            self.assertIn("scale(1 1.5)", text)
+            self.assertIn("scale(1 1.1)", text)
 
     def test_unknown_nodes_are_kept_on_a_page(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
