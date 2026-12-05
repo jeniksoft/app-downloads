@@ -28,7 +28,7 @@ row at a page boundary from being clipped.
 
 | Page | Rendered graph |
 | --- | --- |
-| 1 | [roadmap-editions-01.svg](roadmap-editions-01.svg) |
++| 1 | [roadmap-editions-01.svg](roadmap-editions-01.svg) |
 | 2 | [roadmap-editions-02.svg](roadmap-editions-02.svg) |
 | 3 | [roadmap-editions-03.svg](roadmap-editions-03.svg) |
 | 4 | [roadmap-editions-04.svg](roadmap-editions-04.svg) |
@@ -52,11 +52,48 @@ row at a page boundary from being clipped.
 | 22 | [roadmap-editions-22.svg](roadmap-editions-22.svg) |
 | 23 | [roadmap-editions-23.svg](roadmap-editions-23.svg) |
 | 24 | [roadmap-editions-24.svg](roadmap-editions-24.svg) |
+| 25 | [roadmap-editions-25.svg](roadmap-editions-25.svg) |
+| 26 | [roadmap-editions-26.svg](roadmap-editions-26.svg) |
+| 27 | [roadmap-editions-27.svg](roadmap-editions-27.svg) |
+| 28 | [roadmap-editions-28.svg](roadmap-editions-28.svg) |
+| 29 | [roadmap-editions-29.svg](roadmap-editions-29.svg) |
+| 30 | [roadmap-editions-30.svg](roadmap-editions-30.svg) |
+| 31 | [roadmap-editions-31.svg](roadmap-editions-31.svg) |
+| 32 | [roadmap-editions-32.svg](roadmap-editions-32.svg) |
+| 33 | [roadmap-editions-33.svg](roadmap-editions-33.svg) |
+| 34 | [roadmap-editions-34.svg](roadmap-editions-34.svg) |
+| 35 | [roadmap-editions-35.svg](roadmap-editions-35.svg) |
+| 36 | [roadmap-editions-36.svg](roadmap-editions-36.svg) |
+| 37 | [roadmap-editions-37.svg](roadmap-editions-37.svg) |
+| 38 | [roadmap-editions-38.svg](roadmap-editions-38.svg) |
+| 39 | [roadmap-editions-39.svg](roadmap-editions-39.svg) |
+| 40 | [roadmap-editions-40.svg](roadmap-editions-40.svg) |
+| 41 | [roadmap-editions-41.svg](roadmap-editions-41.svg) |
+| 42 | [roadmap-editions-42.svg](roadmap-editions-42.svg) |
+| 43 | [roadmap-editions-43.svg](roadmap-editions-43.svg) |
+| 44 | [roadmap-editions-44.svg](roadmap-editions-44.svg) |
+| 45 | [roadmap-editions-45.svg](roadmap-editions-45.svg) |
+| 46 | [roadmap-editions-46.svg](roadmap-editions-46.svg) |
+| 47 | [roadmap-editions-47.svg](roadmap-editions-47.svg) |
+| 48 | [roadmap-editions-48.svg](roadmap-editions-48.svg) |
+| 49 | [roadmap-editions-49.svg](roadmap-editions-49.svg) |
+| 50 | [roadmap-editions-50.svg](roadmap-editions-50.svg) |
+| 51 | [roadmap-editions-51.svg](roadmap-editions-51.svg) |
+| 52 | [roadmap-editions-52.svg](roadmap-editions-52.svg) |
+| 53 | [roadmap-editions-53.svg](roadmap-editions-53.svg) |
+| 54 | [roadmap-editions-54.svg](roadmap-editions-54.svg) |
+| 55 | [roadmap-editions-55.svg](roadmap-editions-55.svg) |
+| 56 | [roadmap-editions-56.svg](roadmap-editions-56.svg) |
+| 57 | [roadmap-editions-57.svg](roadmap-editions-57.svg) |
+| 58 | [roadmap-editions-58.svg](roadmap-editions-58.svg) |
+| 59 | [roadmap-editions-59.svg](roadmap-editions-59.svg) |
+| 60 | [roadmap-editions-60.svg](roadmap-editions-60.svg) |
+| 61 | [roadmap-editions-61.svg](roadmap-editions-61.svg) |
 
 ### Page previews
 
 The table above is the navigation index. Open a page directly when you need to
-read a particular section; keeping all 24 pages out of the inline preview keeps
+read a particular section; keeping all 61 pages out of the inline preview keeps
 this index quick to load.
 
 ## Regeneration

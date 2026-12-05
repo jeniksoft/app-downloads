@@ -22,8 +22,8 @@ from typing import Iterable
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 TRANSLATE_RE = re.compile(r"translate\(\s*[-+0-9.eE]+(?:\s*[, ]\s*)([-+0-9.eE]+)")
-DEFAULT_PAGE_HEIGHT = 2600
-DEFAULT_OVERLAP = 60
+DEFAULT_PAGE_HEIGHT = 1000
+DEFAULT_OVERLAP = 30
 DEFAULT_CONTENT_Y_SCALE = 1.1
 
 # GitHub scales a tall SVG to the width of the preview pane.  The source
