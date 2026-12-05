@@ -72,14 +72,22 @@ class RoadmapSplitTests(unittest.TestCase):
                 chapter_total=1,
                 legend=legend,
             )
+            node_graphs = splitter.split_node_graphs(source, chapters)
         self.assertEqual(len(chapters), 1)
-        self.assertEqual(chapters[0].area, "Test area")
-        self.assertEqual(chapters[0].title, "Test chapter")
-        self.assertEqual(chapters[0].description, "Chapter description.")
-        self.assertEqual(chapters[0].nodes[0].node_id, "T0.1")
-        self.assertEqual(chapters[0].nodes[0].source, "test-source")
+        self.assertEqual(chapters[0].title, "Test area")
+        self.assertEqual(chapters[0].nodes[0].node_id, "T0")
+        self.assertEqual(chapters[0].nodes[0].title, "Test chapter")
+        self.assertEqual(chapters[0].nodes[0].description, "Chapter description.")
+        self.assertEqual(chapters[0].nodes[0].cuts[0].cut_id, "T0.1")
+        self.assertEqual(chapters[0].nodes[0].cuts[0].source, "test-source")
         self.assertIn("## Legenda stavů", markdown)
-        self.assertIn("Node description.", markdown)
+        self.assertIn("Chapter description.", markdown)
+        self.assertIn("## Uzel T0", markdown)
+        self.assertIn("Graf uzlu", markdown)
+        self.assertEqual(len(node_graphs), 1)
+        self.assertEqual(node_graphs[0][0], "roadmap-node-graphs/T0.svg")
+        self.assertIn("T0.1", node_graphs[0][1])
+        self.assertIn('class="roadmap-item-row"', node_graphs[0][1])
 
 
 if __name__ == "__main__":

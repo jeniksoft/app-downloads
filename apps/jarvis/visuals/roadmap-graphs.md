@@ -28,11 +28,26 @@ row at a page boundary from being clipped.
 
 ## Chapters and inline node descriptions
 
-The chapter index contains one Markdown page per roadmap chapter. Each page
-lists the chapter legend, description, status and its nodes directly as
-readable Markdown, with the corresponding graphic source kept alongside it.
+The roadmap has 7 chapters, 93 nodes and 1,078 cuts. Each chapter has its own
+Markdown page; each node is described before its displayed graph, and that
+graph contains the node together with all of its cuts. The corresponding SVG
+source remains available alongside it.
 
 [Open the chapter and node index](roadmap-chapters.md).
+
+<!-- generated:roadmap-chapter-table:start -->
+
+| # | Chapter | Nodes | Cuts | Chapter Markdown |
+| ---: | --- | ---: | ---: | --- |
+| 1 | Platform foundations | 9 | 55 | [Open chapter](roadmap-chapters/platformni-zaklady.md) |
+| 2 | Runtime core | 7 | 64 | [Open chapter](roadmap-chapters/jadro-runtime.md) |
+| 3 | Personal 1.0.0 | 9 | 149 | [Open chapter](roadmap-chapters/personal-1-0-0.md) |
+| 4 | Optional tracks | 10 | 167 | [Open chapter](roadmap-chapters/volitelne-trate.md) |
+| 5 | Teams | 11 | 70 | [Open chapter](roadmap-chapters/teams.md) |
+| 6 | Enterprise | 9 | 63 | [Open chapter](roadmap-chapters/enterprise.md) |
+| 7 | Cross-cutting capability tracks | 38 | 510 | [Open chapter](roadmap-chapters/prurezove-capability-trate.md) |
+
+<!-- generated:roadmap-chapter-table:end -->
 
 | Page | Readable full-width preview | Source SVG |
 | --- | --- | --- |
