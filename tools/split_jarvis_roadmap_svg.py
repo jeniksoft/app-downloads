@@ -22,6 +22,28 @@ from typing import Iterable
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 TRANSLATE_RE = re.compile(r"translate\(\s*[-+0-9.eE]+(?:\s*[, ]\s*)([-+0-9.eE]+)")
+DEFAULT_CONTENT_Y_SCALE = 1.5
+
+# GitHub scales a tall SVG to the width of the preview pane.  The source
+# roadmap was designed for a much larger canvas, so its 12px body text becomes
+# unreadable in that preview.  Increase the type slightly and give each source
+# row more vertical room.  The vertical scale is intentionally separate from
+# the horizontal geometry: the graph stays the same width, while text and row
+# spacing become legible at the normal GitHub preview size.
+READABILITY_STYLE = """
+/* GitHub preview readability overrides. */
+.title { font-size: 30px; }
+.subtitle { font-size: 18px; }
+.label { font-size: 18px; font-weight: 600; }
+.value { font-size: 18px; }
+.small { font-size: 16px; }
+.state-label { font-size: 16px; }
+.change { font-size: 15px; }
+.roadmap-note { font-size: 16px; }
+.roadmap-group-chip-label { font-size: 13px; }
+.history-cell-label { font-size: 12px; }
+.report-icon-glyph { font-size: 16px; }
+"""
 
 
 def _number(value: str | None, default: float = 0.0) -> float:
@@ -79,11 +101,19 @@ def _make_text(text: str, *, x: float, y: float, class_name: str = "title") -> E
     return element
 
 
-def split_svg(source: Path, *, page_height: int = 8000, overlap: int = 120) -> list[tuple[str, str]]:
+def split_svg(
+    source: Path,
+    *,
+    page_height: int = 8000,
+    overlap: int = 120,
+    content_y_scale: float = DEFAULT_CONTENT_Y_SCALE,
+) -> list[tuple[str, str]]:
     if page_height <= 0:
         raise ValueError("page_height must be positive")
     if overlap < 0 or overlap >= page_height:
         raise ValueError("overlap must be >= 0 and smaller than page_height")
+    if content_y_scale <= 0:
+        raise ValueError("content_y_scale must be positive")
 
     root = ET.parse(source).getroot()
     view_box = root.get("viewBox", "").split()
@@ -99,6 +129,7 @@ def split_svg(source: Path, *, page_height: int = 8000, overlap: int = 120) -> l
     style = next((copy.deepcopy(node) for node in children if _tag(node) == "style"), None)
     if style is None:
         raise ValueError("roadmap SVG must contain a style element")
+    style.text = (style.text or "") + READABILITY_STYLE
 
     outputs: list[tuple[str, str]] = []
     for page_index in range(pages):
@@ -106,7 +137,7 @@ def split_svg(source: Path, *, page_height: int = 8000, overlap: int = 120) -> l
         end = min(total_height, (page_index + 1) * page_height + (overlap if page_index + 1 < pages else 0))
         content_height = end - start
         margin = 72.0
-        page_total_height = content_height + margin
+        page_total_height = content_height * content_y_scale + margin
         page_root = ET.Element(
             f"{{{SVG_NS}}}svg",
             {
@@ -134,7 +165,10 @@ def split_svg(source: Path, *, page_height: int = 8000, overlap: int = 120) -> l
             x=42.0, y=38.0, class_name="title",
         ))
         group = ET.SubElement(page_root, f"{{{SVG_NS}}}g", {
-            "transform": f"translate(0 {margin - start:.1f})",
+            "transform": (
+                f"translate(0 {margin - start * content_y_scale:.1f}) "
+                f"scale(1 {content_y_scale:g})"
+            ),
         })
         for node in children:
             if _tag(node) in {"title", "desc", "style"}:
@@ -154,6 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-dir", default="apps/jarvis/visuals")
     parser.add_argument("--page-height", type=int, default=8000)
     parser.add_argument("--overlap", type=int, default=120)
+    parser.add_argument("--content-y-scale", type=float, default=DEFAULT_CONTENT_Y_SCALE)
     parser.add_argument("--check", action="store_true")
     return parser
 
@@ -162,7 +197,12 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     source = Path(args.input).resolve()
     output_dir = Path(args.output_dir).resolve()
-    expected = split_svg(source, page_height=args.page_height, overlap=args.overlap)
+    expected = split_svg(
+        source,
+        page_height=args.page_height,
+        overlap=args.overlap,
+        content_y_scale=args.content_y_scale,
+    )
     mismatches = [
         name for name, text in expected
         if not (output_dir / name).exists() or (output_dir / name).read_text(encoding="utf-8") != text
