@@ -29,11 +29,25 @@ překryv mezi stránkami brání oříznutí
 
 ## Kapitoly a inline popisy uzlů
 
-Index kapitol obsahuje samostatný Markdown pro každou kapitolu roadmapy.
-Každá stránka uvádí legendu, popis, stav a uzly přímo jako čitelný Markdown;
-odpovídající grafický zdroj zůstává dostupný vedle něj.
+Roadmapa má 7 kapitol, 93 uzlů a 1 078 řezů. Každá kapitola má samostatný
+Markdown; před grafem každého uzlu je jeho popis a graf obsahuje uzel i jeho
+řezy. Odpovídající zdrojové SVG zůstává dostupné vedle něj.
 
 [Otevřít index kapitol a uzlů](roadmap-chapters.md).
+
+<!-- generated:roadmap-chapter-table:start -->
+
+| # | Kapitola | Uzly | Řezy | Markdown kapitoly |
+| ---: | --- | ---: | ---: | --- |
+| 1 | Platformní základy | 9 | 55 | [Otevřít kapitolu](roadmap-chapters/platformni-zaklady.md) |
+| 2 | Jádro runtime | 7 | 64 | [Otevřít kapitolu](roadmap-chapters/jadro-runtime.md) |
+| 3 | Personal 1.0.0 | 9 | 149 | [Otevřít kapitolu](roadmap-chapters/personal-1-0-0.md) |
+| 4 | Volitelné tratě | 10 | 167 | [Otevřít kapitolu](roadmap-chapters/volitelne-trate.md) |
+| 5 | Teams | 11 | 70 | [Otevřít kapitolu](roadmap-chapters/teams.md) |
+| 6 | Enterprise | 9 | 63 | [Otevřít kapitolu](roadmap-chapters/enterprise.md) |
+| 7 | Průřezové capability tratě | 38 | 510 | [Otevřít kapitolu](roadmap-chapters/prurezove-capability-trate.md) |
+
+<!-- generated:roadmap-chapter-table:end -->
 
 | Stránka | Čitelný náhled přes celou šířku | Zdrojové SVG |
 | --- | --- | --- |
