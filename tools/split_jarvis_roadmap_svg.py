@@ -25,6 +25,7 @@ TRANSLATE_RE = re.compile(r"translate\(\s*[-+0-9.eE]+(?:\s*[, ]\s*)([-+0-9.eE]+)
 DEFAULT_PAGE_HEIGHT = 1000
 DEFAULT_OVERLAP = 30
 DEFAULT_CONTENT_Y_SCALE = 1.1
+PREVIEW_DIRECTORY_NAME = "roadmap-pages"
 
 # GitHub scales a tall SVG to the width of the preview pane.  The source
 # roadmap was designed for a much larger canvas, so its 12px body text becomes
@@ -184,6 +185,17 @@ def split_svg(
     return outputs
 
 
+def _preview_text(svg_name: str, page_number: int, page_count: int) -> str:
+    """Return a GitHub Markdown wrapper that renders one SVG at full width."""
+
+    return (
+        f"# Jarvis roadmap — page {page_number:02d} of {page_count}\n\n"
+        "[Back to the roadmap graph index](../roadmap-graphs.md) · "
+        f"[Open the source SVG](../{svg_name})\n\n"
+        f"![Jarvis roadmap page {page_number:02d} — full-width preview](../{svg_name})\n"
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="apps/jarvis/visuals/roadmap-editions.svg")
@@ -205,15 +217,25 @@ def main(argv: list[str] | None = None) -> int:
         overlap=args.overlap,
         content_y_scale=args.content_y_scale,
     )
+    preview_expected = [
+        (
+            f"{PREVIEW_DIRECTORY_NAME}/{Path(svg_name).stem}.md",
+            _preview_text(svg_name, index + 1, len(expected)),
+        )
+        for index, (svg_name, _) in enumerate(expected)
+    ]
+    all_expected = [*expected, *preview_expected]
     mismatches = [
-        name for name, text in expected
+        name for name, text in all_expected
         if not (output_dir / name).exists() or (output_dir / name).read_text(encoding="utf-8") != text
     ]
     if args.check:
         return 1 if mismatches else 0
     output_dir.mkdir(parents=True, exist_ok=True)
-    for name, text in expected:
-        (output_dir / name).write_text(text, encoding="utf-8")
+    for name, text in all_expected:
+        output_path = output_dir / name
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(text, encoding="utf-8")
     return 0
 
 
