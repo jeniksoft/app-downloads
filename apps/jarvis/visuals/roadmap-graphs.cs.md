@@ -95,6 +95,12 @@ Každá stránka je samostatné SVG. Malý překryv mezi stránkami brání oř�
 Tabulka výše je navigační index. Konkrétní část otevři přímo přes její odkaz;
 nevkládáme všech 61 stran do náhledu, takže tento index zůstává rychlý.
 
+Pro čtení přes celou šířku použij náhled Markdownu níže. Samostatný SVG
+prohlížeč GitHubu omezuje náhled souboru na 600 px, zatímco tato stránka může
+využít dostupnou šířku dokumentu.
+
+![Roadmapa, stránka 8, náhled přes celou šířku](roadmap-editions-08.svg)
+
 ## Obnovení
 
 Po nahrazení kanonického SVG spusť z kořene repozitáře:

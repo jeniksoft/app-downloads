@@ -96,6 +96,12 @@ The table above is the navigation index. Open a page directly when you need to
 read a particular section; keeping all 61 pages out of the inline preview keeps
 this index quick to load.
 
+For full-width reading, use the Markdown preview below. GitHub's standalone SVG
+viewer caps the file preview at 600 px, while this page can use the available
+document width.
+
+![Roadmap page 8, full-width preview](roadmap-editions-08.svg)
+
 ## Regeneration
 
 From the repository root, regenerate the bounded pages after replacing the
