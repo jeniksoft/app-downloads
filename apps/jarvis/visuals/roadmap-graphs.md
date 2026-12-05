@@ -26,6 +26,14 @@ content is split deterministically into smaller pages so GitHub can render it.
 Each page has a full-width Markdown preview and a self-contained SVG source. The small overlap between pages prevents a
 row at a page boundary from being clipped.
 
+## Chapters and inline node descriptions
+
+The chapter index contains one Markdown page per roadmap chapter. Each page
+lists the chapter legend, description, status and its nodes directly as
+readable Markdown, with the corresponding graphic source kept alongside it.
+
+[Open the chapter and node index](roadmap-chapters.md).
+
 | Page | Readable full-width preview | Source SVG |
 | --- | --- | --- |
 | 1 | [Open page 1](roadmap-pages/roadmap-editions-01.md) | [SVG](roadmap-editions-01.svg) |

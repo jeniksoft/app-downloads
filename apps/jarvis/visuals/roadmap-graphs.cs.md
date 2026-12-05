@@ -27,6 +27,14 @@ Každá stránka má full-width náhled Markdownu a samostatný zdroj SVG. Malý
 překryv mezi stránkami brání oříznutí
 řádku na hranici stránky.
 
+## Kapitoly a inline popisy uzlů
+
+Index kapitol obsahuje samostatný Markdown pro každou kapitolu roadmapy.
+Každá stránka uvádí legendu, popis, stav a uzly přímo jako čitelný Markdown;
+odpovídající grafický zdroj zůstává dostupný vedle něj.
+
+[Otevřít index kapitol a uzlů](roadmap-chapters.md).
+
 | Stránka | Čitelný náhled přes celou šířku | Zdrojové SVG |
 | --- | --- | --- |
 | 1 | [Otevřít stránku 1](roadmap-pages/roadmap-editions-01.md) | [SVG](roadmap-editions-01.svg) |
