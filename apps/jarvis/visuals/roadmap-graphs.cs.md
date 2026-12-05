@@ -1,8 +1,8 @@
 # Grafy roadmapy Jarvise
 
 Tato stránka je vstup pro omezené vykreslení veřejné roadmapy. Kanonický
-`roadmap-editions.svg` zůstává jako zdrojový artefakt, ale jeho výška 60 797 px
-a velikost 3,4 MB nejsou vložené do README. Stejný obsah je deterministicky
+`roadmap-editions.svg` zůstává jako zdrojový artefakt, ale jeho výška 68 634 px
+a velikost 3,9 MB nejsou vložené do README. Stejný obsah je deterministicky
 rozdělen na menší stránky, které GitHub umí zobrazit.
 
 ## Kompaktní přehled
@@ -23,83 +23,91 @@ rozdělen na menší stránky, které GitHub umí zobrazit.
 
 ## Celá roadmapa a historie edic
 
-Každá stránka je samostatné SVG. Malý překryv mezi stránkami brání oříznutí
+Každá stránka má full-width náhled Markdownu a samostatný zdroj SVG. Malý
+překryv mezi stránkami brání oříznutí
 řádku na hranici stránky.
 
-| Stránka | Vykreslený graf |
-| --- | --- |
-+| 1 | [roadmap-editions-01.svg](roadmap-editions-01.svg) |
-| 2 | [roadmap-editions-02.svg](roadmap-editions-02.svg) |
-| 3 | [roadmap-editions-03.svg](roadmap-editions-03.svg) |
-| 4 | [roadmap-editions-04.svg](roadmap-editions-04.svg) |
-| 5 | [roadmap-editions-05.svg](roadmap-editions-05.svg) |
-| 6 | [roadmap-editions-06.svg](roadmap-editions-06.svg) |
-| 7 | [roadmap-editions-07.svg](roadmap-editions-07.svg) |
-| 8 | [roadmap-editions-08.svg](roadmap-editions-08.svg) |
-| 9 | [roadmap-editions-09.svg](roadmap-editions-09.svg) |
-| 10 | [roadmap-editions-10.svg](roadmap-editions-10.svg) |
-| 11 | [roadmap-editions-11.svg](roadmap-editions-11.svg) |
-| 12 | [roadmap-editions-12.svg](roadmap-editions-12.svg) |
-| 13 | [roadmap-editions-13.svg](roadmap-editions-13.svg) |
-| 14 | [roadmap-editions-14.svg](roadmap-editions-14.svg) |
-| 15 | [roadmap-editions-15.svg](roadmap-editions-15.svg) |
-| 16 | [roadmap-editions-16.svg](roadmap-editions-16.svg) |
-| 17 | [roadmap-editions-17.svg](roadmap-editions-17.svg) |
-| 18 | [roadmap-editions-18.svg](roadmap-editions-18.svg) |
-| 19 | [roadmap-editions-19.svg](roadmap-editions-19.svg) |
-| 20 | [roadmap-editions-20.svg](roadmap-editions-20.svg) |
-| 21 | [roadmap-editions-21.svg](roadmap-editions-21.svg) |
-| 22 | [roadmap-editions-22.svg](roadmap-editions-22.svg) |
-| 23 | [roadmap-editions-23.svg](roadmap-editions-23.svg) |
-| 24 | [roadmap-editions-24.svg](roadmap-editions-24.svg) |
-| 25 | [roadmap-editions-25.svg](roadmap-editions-25.svg) |
-| 26 | [roadmap-editions-26.svg](roadmap-editions-26.svg) |
-| 27 | [roadmap-editions-27.svg](roadmap-editions-27.svg) |
-| 28 | [roadmap-editions-28.svg](roadmap-editions-28.svg) |
-| 29 | [roadmap-editions-29.svg](roadmap-editions-29.svg) |
-| 30 | [roadmap-editions-30.svg](roadmap-editions-30.svg) |
-| 31 | [roadmap-editions-31.svg](roadmap-editions-31.svg) |
-| 32 | [roadmap-editions-32.svg](roadmap-editions-32.svg) |
-| 33 | [roadmap-editions-33.svg](roadmap-editions-33.svg) |
-| 34 | [roadmap-editions-34.svg](roadmap-editions-34.svg) |
-| 35 | [roadmap-editions-35.svg](roadmap-editions-35.svg) |
-| 36 | [roadmap-editions-36.svg](roadmap-editions-36.svg) |
-| 37 | [roadmap-editions-37.svg](roadmap-editions-37.svg) |
-| 38 | [roadmap-editions-38.svg](roadmap-editions-38.svg) |
-| 39 | [roadmap-editions-39.svg](roadmap-editions-39.svg) |
-| 40 | [roadmap-editions-40.svg](roadmap-editions-40.svg) |
-| 41 | [roadmap-editions-41.svg](roadmap-editions-41.svg) |
-| 42 | [roadmap-editions-42.svg](roadmap-editions-42.svg) |
-| 43 | [roadmap-editions-43.svg](roadmap-editions-43.svg) |
-| 44 | [roadmap-editions-44.svg](roadmap-editions-44.svg) |
-| 45 | [roadmap-editions-45.svg](roadmap-editions-45.svg) |
-| 46 | [roadmap-editions-46.svg](roadmap-editions-46.svg) |
-| 47 | [roadmap-editions-47.svg](roadmap-editions-47.svg) |
-| 48 | [roadmap-editions-48.svg](roadmap-editions-48.svg) |
-| 49 | [roadmap-editions-49.svg](roadmap-editions-49.svg) |
-| 50 | [roadmap-editions-50.svg](roadmap-editions-50.svg) |
-| 51 | [roadmap-editions-51.svg](roadmap-editions-51.svg) |
-| 52 | [roadmap-editions-52.svg](roadmap-editions-52.svg) |
-| 53 | [roadmap-editions-53.svg](roadmap-editions-53.svg) |
-| 54 | [roadmap-editions-54.svg](roadmap-editions-54.svg) |
-| 55 | [roadmap-editions-55.svg](roadmap-editions-55.svg) |
-| 56 | [roadmap-editions-56.svg](roadmap-editions-56.svg) |
-| 57 | [roadmap-editions-57.svg](roadmap-editions-57.svg) |
-| 58 | [roadmap-editions-58.svg](roadmap-editions-58.svg) |
-| 59 | [roadmap-editions-59.svg](roadmap-editions-59.svg) |
-| 60 | [roadmap-editions-60.svg](roadmap-editions-60.svg) |
-| 61 | [roadmap-editions-61.svg](roadmap-editions-61.svg) |
+| Stránka | Čitelný náhled přes celou šířku | Zdrojové SVG |
+| --- | --- | --- |
+| 1 | [Otevřít stránku 1](roadmap-pages/roadmap-editions-01.md) | [SVG](roadmap-editions-01.svg) |
+| 2 | [Otevřít stránku 2](roadmap-pages/roadmap-editions-02.md) | [SVG](roadmap-editions-02.svg) |
+| 3 | [Otevřít stránku 3](roadmap-pages/roadmap-editions-03.md) | [SVG](roadmap-editions-03.svg) |
+| 4 | [Otevřít stránku 4](roadmap-pages/roadmap-editions-04.md) | [SVG](roadmap-editions-04.svg) |
+| 5 | [Otevřít stránku 5](roadmap-pages/roadmap-editions-05.md) | [SVG](roadmap-editions-05.svg) |
+| 6 | [Otevřít stránku 6](roadmap-pages/roadmap-editions-06.md) | [SVG](roadmap-editions-06.svg) |
+| 7 | [Otevřít stránku 7](roadmap-pages/roadmap-editions-07.md) | [SVG](roadmap-editions-07.svg) |
+| 8 | [Otevřít stránku 8](roadmap-pages/roadmap-editions-08.md) | [SVG](roadmap-editions-08.svg) |
+| 9 | [Otevřít stránku 9](roadmap-pages/roadmap-editions-09.md) | [SVG](roadmap-editions-09.svg) |
+| 10 | [Otevřít stránku 10](roadmap-pages/roadmap-editions-10.md) | [SVG](roadmap-editions-10.svg) |
+| 11 | [Otevřít stránku 11](roadmap-pages/roadmap-editions-11.md) | [SVG](roadmap-editions-11.svg) |
+| 12 | [Otevřít stránku 12](roadmap-pages/roadmap-editions-12.md) | [SVG](roadmap-editions-12.svg) |
+| 13 | [Otevřít stránku 13](roadmap-pages/roadmap-editions-13.md) | [SVG](roadmap-editions-13.svg) |
+| 14 | [Otevřít stránku 14](roadmap-pages/roadmap-editions-14.md) | [SVG](roadmap-editions-14.svg) |
+| 15 | [Otevřít stránku 15](roadmap-pages/roadmap-editions-15.md) | [SVG](roadmap-editions-15.svg) |
+| 16 | [Otevřít stránku 16](roadmap-pages/roadmap-editions-16.md) | [SVG](roadmap-editions-16.svg) |
+| 17 | [Otevřít stránku 17](roadmap-pages/roadmap-editions-17.md) | [SVG](roadmap-editions-17.svg) |
+| 18 | [Otevřít stránku 18](roadmap-pages/roadmap-editions-18.md) | [SVG](roadmap-editions-18.svg) |
+| 19 | [Otevřít stránku 19](roadmap-pages/roadmap-editions-19.md) | [SVG](roadmap-editions-19.svg) |
+| 20 | [Otevřít stránku 20](roadmap-pages/roadmap-editions-20.md) | [SVG](roadmap-editions-20.svg) |
+| 21 | [Otevřít stránku 21](roadmap-pages/roadmap-editions-21.md) | [SVG](roadmap-editions-21.svg) |
+| 22 | [Otevřít stránku 22](roadmap-pages/roadmap-editions-22.md) | [SVG](roadmap-editions-22.svg) |
+| 23 | [Otevřít stránku 23](roadmap-pages/roadmap-editions-23.md) | [SVG](roadmap-editions-23.svg) |
+| 24 | [Otevřít stránku 24](roadmap-pages/roadmap-editions-24.md) | [SVG](roadmap-editions-24.svg) |
+| 25 | [Otevřít stránku 25](roadmap-pages/roadmap-editions-25.md) | [SVG](roadmap-editions-25.svg) |
+| 26 | [Otevřít stránku 26](roadmap-pages/roadmap-editions-26.md) | [SVG](roadmap-editions-26.svg) |
+| 27 | [Otevřít stránku 27](roadmap-pages/roadmap-editions-27.md) | [SVG](roadmap-editions-27.svg) |
+| 28 | [Otevřít stránku 28](roadmap-pages/roadmap-editions-28.md) | [SVG](roadmap-editions-28.svg) |
+| 29 | [Otevřít stránku 29](roadmap-pages/roadmap-editions-29.md) | [SVG](roadmap-editions-29.svg) |
+| 30 | [Otevřít stránku 30](roadmap-pages/roadmap-editions-30.md) | [SVG](roadmap-editions-30.svg) |
+| 31 | [Otevřít stránku 31](roadmap-pages/roadmap-editions-31.md) | [SVG](roadmap-editions-31.svg) |
+| 32 | [Otevřít stránku 32](roadmap-pages/roadmap-editions-32.md) | [SVG](roadmap-editions-32.svg) |
+| 33 | [Otevřít stránku 33](roadmap-pages/roadmap-editions-33.md) | [SVG](roadmap-editions-33.svg) |
+| 34 | [Otevřít stránku 34](roadmap-pages/roadmap-editions-34.md) | [SVG](roadmap-editions-34.svg) |
+| 35 | [Otevřít stránku 35](roadmap-pages/roadmap-editions-35.md) | [SVG](roadmap-editions-35.svg) |
+| 36 | [Otevřít stránku 36](roadmap-pages/roadmap-editions-36.md) | [SVG](roadmap-editions-36.svg) |
+| 37 | [Otevřít stránku 37](roadmap-pages/roadmap-editions-37.md) | [SVG](roadmap-editions-37.svg) |
+| 38 | [Otevřít stránku 38](roadmap-pages/roadmap-editions-38.md) | [SVG](roadmap-editions-38.svg) |
+| 39 | [Otevřít stránku 39](roadmap-pages/roadmap-editions-39.md) | [SVG](roadmap-editions-39.svg) |
+| 40 | [Otevřít stránku 40](roadmap-pages/roadmap-editions-40.md) | [SVG](roadmap-editions-40.svg) |
+| 41 | [Otevřít stránku 41](roadmap-pages/roadmap-editions-41.md) | [SVG](roadmap-editions-41.svg) |
+| 42 | [Otevřít stránku 42](roadmap-pages/roadmap-editions-42.md) | [SVG](roadmap-editions-42.svg) |
+| 43 | [Otevřít stránku 43](roadmap-pages/roadmap-editions-43.md) | [SVG](roadmap-editions-43.svg) |
+| 44 | [Otevřít stránku 44](roadmap-pages/roadmap-editions-44.md) | [SVG](roadmap-editions-44.svg) |
+| 45 | [Otevřít stránku 45](roadmap-pages/roadmap-editions-45.md) | [SVG](roadmap-editions-45.svg) |
+| 46 | [Otevřít stránku 46](roadmap-pages/roadmap-editions-46.md) | [SVG](roadmap-editions-46.svg) |
+| 47 | [Otevřít stránku 47](roadmap-pages/roadmap-editions-47.md) | [SVG](roadmap-editions-47.svg) |
+| 48 | [Otevřít stránku 48](roadmap-pages/roadmap-editions-48.md) | [SVG](roadmap-editions-48.svg) |
+| 49 | [Otevřít stránku 49](roadmap-pages/roadmap-editions-49.md) | [SVG](roadmap-editions-49.svg) |
+| 50 | [Otevřít stránku 50](roadmap-pages/roadmap-editions-50.md) | [SVG](roadmap-editions-50.svg) |
+| 51 | [Otevřít stránku 51](roadmap-pages/roadmap-editions-51.md) | [SVG](roadmap-editions-51.svg) |
+| 52 | [Otevřít stránku 52](roadmap-pages/roadmap-editions-52.md) | [SVG](roadmap-editions-52.svg) |
+| 53 | [Otevřít stránku 53](roadmap-pages/roadmap-editions-53.md) | [SVG](roadmap-editions-53.svg) |
+| 54 | [Otevřít stránku 54](roadmap-pages/roadmap-editions-54.md) | [SVG](roadmap-editions-54.svg) |
+| 55 | [Otevřít stránku 55](roadmap-pages/roadmap-editions-55.md) | [SVG](roadmap-editions-55.svg) |
+| 56 | [Otevřít stránku 56](roadmap-pages/roadmap-editions-56.md) | [SVG](roadmap-editions-56.svg) |
+| 57 | [Otevřít stránku 57](roadmap-pages/roadmap-editions-57.md) | [SVG](roadmap-editions-57.svg) |
+| 58 | [Otevřít stránku 58](roadmap-pages/roadmap-editions-58.md) | [SVG](roadmap-editions-58.svg) |
+| 59 | [Otevřít stránku 59](roadmap-pages/roadmap-editions-59.md) | [SVG](roadmap-editions-59.svg) |
+| 60 | [Otevřít stránku 60](roadmap-pages/roadmap-editions-60.md) | [SVG](roadmap-editions-60.svg) |
+| 61 | [Otevřít stránku 61](roadmap-pages/roadmap-editions-61.md) | [SVG](roadmap-editions-61.svg) |
+| 62 | [Otevřít stránku 62](roadmap-pages/roadmap-editions-62.md) | [SVG](roadmap-editions-62.svg) |
+| 63 | [Otevřít stránku 63](roadmap-pages/roadmap-editions-63.md) | [SVG](roadmap-editions-63.svg) |
+| 64 | [Otevřít stránku 64](roadmap-pages/roadmap-editions-64.md) | [SVG](roadmap-editions-64.svg) |
+| 65 | [Otevřít stránku 65](roadmap-pages/roadmap-editions-65.md) | [SVG](roadmap-editions-65.svg) |
+| 66 | [Otevřít stránku 66](roadmap-pages/roadmap-editions-66.md) | [SVG](roadmap-editions-66.svg) |
+| 67 | [Otevřít stránku 67](roadmap-pages/roadmap-editions-67.md) | [SVG](roadmap-editions-67.svg) |
+| 68 | [Otevřít stránku 68](roadmap-pages/roadmap-editions-68.md) | [SVG](roadmap-editions-68.svg) |
+| 69 | [Otevřít stránku 69](roadmap-pages/roadmap-editions-69.md) | [SVG](roadmap-editions-69.svg) |
 
 ### Náhledy stránek
 
-Tabulka výše je navigační index. Konkrétní část otevři přímo přes její odkaz;
-nevkládáme všech 61 stran do náhledu, takže tento index zůstává rychlý.
+Tabulka výše otevírá čitelný Markdownový náhled. Odkazy SVG zůstávají
+dostupné pro otevření původního vektorového zdroje.
 
-Pro čtení přes celou šířku použij náhled Markdownu níže. Samostatný SVG
-prohlížeč GitHubu omezuje náhled souboru na 600 px, zatímco tato stránka může
-využít dostupnou šířku dokumentu.
+Samostatný SVG prohlížeč GitHubu omezuje náhled souboru na 600 px. Markdownová
+obalová stránka níže místo toho využívá dostupnou šířku dokumentu.
 
-![Roadmapa, stránka 8, náhled přes celou šířku](roadmap-editions-08.svg)
+[![Roadmapa, stránka 61, náhled přes celou šířku](roadmap-editions-61.svg)](roadmap-pages/roadmap-editions-61.md)
 
 ## Obnovení
 
