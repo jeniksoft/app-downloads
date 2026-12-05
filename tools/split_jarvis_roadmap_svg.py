@@ -22,7 +22,9 @@ from typing import Iterable
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 TRANSLATE_RE = re.compile(r"translate\(\s*[-+0-9.eE]+(?:\s*[, ]\s*)([-+0-9.eE]+)")
-DEFAULT_CONTENT_Y_SCALE = 1.5
+DEFAULT_PAGE_HEIGHT = 1000
+DEFAULT_OVERLAP = 30
+DEFAULT_CONTENT_Y_SCALE = 1.1
 
 # GitHub scales a tall SVG to the width of the preview pane.  The source
 # roadmap was designed for a much larger canvas, so its 12px body text becomes
@@ -104,8 +106,8 @@ def _make_text(text: str, *, x: float, y: float, class_name: str = "title") -> E
 def split_svg(
     source: Path,
     *,
-    page_height: int = 8000,
-    overlap: int = 120,
+    page_height: int = DEFAULT_PAGE_HEIGHT,
+    overlap: int = DEFAULT_OVERLAP,
     content_y_scale: float = DEFAULT_CONTENT_Y_SCALE,
 ) -> list[tuple[str, str]]:
     if page_height <= 0:
@@ -186,8 +188,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="apps/jarvis/visuals/roadmap-editions.svg")
     parser.add_argument("--output-dir", default="apps/jarvis/visuals")
-    parser.add_argument("--page-height", type=int, default=8000)
-    parser.add_argument("--overlap", type=int, default=120)
+    parser.add_argument("--page-height", type=int, default=DEFAULT_PAGE_HEIGHT)
+    parser.add_argument("--overlap", type=int, default=DEFAULT_OVERLAP)
     parser.add_argument("--content-y-scale", type=float, default=DEFAULT_CONTENT_Y_SCALE)
     parser.add_argument("--check", action="store_true")
     return parser
