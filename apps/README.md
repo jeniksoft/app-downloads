@@ -1,7 +1,8 @@
 # Applications
 
-> **Security notice:** Windows Update Restart Guard is withdrawn after a
-> Windows Defender threat detection. See the [incident notice](../SECURITY-INCIDENT-WINDOWS-UPDATE-RESTART-GUARD.md).
+> **Security notice:** The previous Windows Update Restart Guard build was
+> withdrawn after a Windows Defender threat detection. Build `1.0.145` is a
+> policy-neutral security rewrite. See the [incident notice](../SECURITY-INCIDENT-WINDOWS-UPDATE-RESTART-GUARD.md).
 
 Each application has its own directory:
 
@@ -26,6 +27,7 @@ GitHub does not choose a README based on the operating-system or browser languag
 | --- | --- | --- | --- | --- |
 | Codex VeraCrypt Startup Mount | 1.0.214 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Description and guide](veracrypt-startup-mount/README.md) | [`CE58E09C...BA01C2A2`](../checksums/SHA256SUMS.txt) |
 | Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Description and guide](strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](../checksums/SHA256SUMS.txt) |
+| Windows Update Restart Guard | 1.0.145 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Security incident and guide](windows-update-restart-guard/README.md) | [`523D32BC...F9C3A09`](../checksums/SHA256SUMS.txt) |
 | WDUi Framework SDK | 1.0.0 | [WduiFrameworkSdk-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSdk-1.0.0.zip) | [Description and guide](wdui-framework/README.md) | [`25E88E95...76427CD1`](../checksums/SHA256SUMS.txt) |
 | WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe) | [Description and guide](wdui-durable-app-template/README.md) | [`D984C1C7...C472988C`](../checksums/SHA256SUMS.txt) |
 

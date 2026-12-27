@@ -1,6 +1,13 @@
 # Security incident: Windows Update Restart Guard
 
-**Status: withdrawn. No replacement build is published.**
+**Status: previous build withdrawn. Replacement build 1.0.145 is the only
+listed build after a focused source review and local Microsoft Defender scan.**
+
+The replacement setup has SHA-256
+`523D32BCF0E0CFC6E701C42A3401C1CF1E8553C4AF9EF6098AFFCD598F9C3A09`.
+The scan reported no threats for the new EXE, setup wrapper and MSI. This is
+evidence for those exact artifacts, not an absolute guarantee for every
+machine or security product.
 
 On 27 December 2026 Windows Security reported the installed
 `WindowsUpdateRestartGuard.exe` as a **serious Trojan-style threat** and
@@ -44,10 +51,11 @@ underlying cause remain **unknown**.
 5. If you have evidence of a separate compromise, preserve the Defender event
    details and contact Microsoft support or your security administrator.
 
-The source and local build artifacts are being retained for a security rewrite.
-The application will return to the private ADPR channel only after a new build
-has passed source review, focused tests and Defender evaluation. ADPU will not
-receive a replacement until that private gate succeeds.
+The source and local build artifacts are retained for audit. The old ADPR
+publication was cancelled; the public ADPU entry points to the replacement
+build and this notice. Automatic in-app update downloads remain disabled in
+the security rewrite until a separately reviewed manifest/update flow is
+approved.
 
 Removing these files from GitHub does not erase historical Git objects and
 cannot guarantee that GitHub will take no further account action. It removes
