@@ -2,6 +2,10 @@
 
 Veřejné místo ke stažení vybraných Windows aplikací a utilit od Jeniksoft.
 
+> **Bezpečnostní oznámení:** Windows Update Restart Guard byl po detekci
+> hrozby programem Windows Defender stažen ze všech downloadů. Před použitím
+> nebo hledáním starší kopie si přečti [oznámení o incidentu](SECURITY-INCIDENT-WINDOWS-UPDATE-RESTART-GUARD.md).
+
 Toto repo je určené pro hotové instalační balíčky, SDK balíky, popis aplikací, uživatelskou dokumentaci a kontrolní součty. Neobsahuje produktové zdrojové kódy ani LLM/model weights; výjimkou mohou být explicitně označené ukázkové zdroje uvnitř SDK balíku.
 
 ## Jazyk / Language
@@ -28,7 +32,6 @@ Pokud se zapne GitHub Pages, volitelná [jazyková vstupní stránka](https://je
 | --- | --- | --- | --- | --- |
 | Codex VeraCrypt Startup Mount | 1.0.214 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Popis a návod](apps/veracrypt-startup-mount/README.md) | [`CE58E09C...BA01C2A2`](checksums/SHA256SUMS.txt) |
 | Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Popis a návod](apps/strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](checksums/SHA256SUMS.txt) |
-| Windows Update Restart Guard | 1.0.143 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Popis a návod](apps/windows-update-restart-guard/README.md) | [`21EB9734...3C2DAF4C`](checksums/SHA256SUMS.txt) |
 | WDUi Framework SDK | 1.0.0 | [WduiFrameworkSdk-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSdk-1.0.0.zip) | [Popis a návod](apps/wdui-framework/README.md) | [`25E88E95...76427CD1`](checksums/SHA256SUMS.txt) |
 | WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe) | [Popis a návod](apps/wdui-durable-app-template/README.md) | [`D984C1C7...C472988C`](checksums/SHA256SUMS.txt) |
 
@@ -107,3 +110,4 @@ apps/
 checksums/
   SHA256SUMS.txt
 ```
+
