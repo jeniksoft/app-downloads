@@ -26,7 +26,7 @@ počítač nebo bezpečnostní produkt.
 ## Stažení
 
 * Setup: [WindowsUpdateRestartGuardSetup.exe](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe)
-* SHA-256: `523D32BCF0E0CFC6E701C42A3401C1CF1E8553C4AF9EF6098AFFCD598F9C3A09`
+* SHA-256: `F45B36E4DF8A6069262891C3C6481467D2CAC5CFB7FF26897723ABE796C90B64`
 * Manifest: [update.json](update.json)
 
 ## Instalace a odinstalace

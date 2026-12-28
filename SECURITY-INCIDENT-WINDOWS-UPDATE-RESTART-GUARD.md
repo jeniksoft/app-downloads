@@ -4,7 +4,7 @@
 listed build after a focused source review and local Microsoft Defender scan.**
 
 The replacement setup has SHA-256
-`523D32BCF0E0CFC6E701C42A3401C1CF1E8553C4AF9EF6098AFFCD598F9C3A09`.
+`F45B36E4DF8A6069262891C3C6481467D2CAC5CFB7FF26897723ABE796C90B64`.
 The scan reported no threats for the new EXE, setup wrapper and MSI. This is
 evidence for those exact artifacts, not an absolute guarantee for every
 machine or security product.
