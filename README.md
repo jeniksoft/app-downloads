@@ -2,6 +2,11 @@
 
 Public download area for selected Jeniksoft Windows applications and utilities.
 
+> **Security notice:** The previous Windows Update Restart Guard build was
+> withdrawn after a Windows Defender threat detection. Build `1.0.145` is a
+> policy-neutral security rewrite; read the [incident notice](SECURITY-INCIDENT-WINDOWS-UPDATE-RESTART-GUARD.md)
+> before downloading it or searching for an older copy.
+
 This repository is for finished installers, SDK packages, application descriptions, user documentation and checksums. It does not contain product source code or LLM/model weights; explicitly marked example sources inside an SDK package are the only possible exception.
 
 ## Language
@@ -28,7 +33,7 @@ If GitHub Pages is enabled for this repository, the optional [language-aware lan
 | --- | --- | --- | --- | --- |
 | Codex VeraCrypt Startup Mount | 1.0.214 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Description and guide](apps/veracrypt-startup-mount/README.md) | [`CE58E09C...BA01C2A2`](checksums/SHA256SUMS.txt) |
 | Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Description and guide](apps/strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](checksums/SHA256SUMS.txt) |
-| Windows Update Restart Guard | 1.0.143 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Description and guide](apps/windows-update-restart-guard/README.md) | [`21EB9734...3C2DAF4C`](checksums/SHA256SUMS.txt) |
+| Windows Update Restart Guard | 1.0.145 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Security incident and guide](apps/windows-update-restart-guard/README.md) | [`F45B36E4...6C90B64`](checksums/SHA256SUMS.txt) |
 | WDUi Framework SDK | 1.0.0 | [WduiFrameworkSdk-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSdk-1.0.0.zip) | [Description and guide](apps/wdui-framework/README.md) | [`25E88E95...76427CD1`](checksums/SHA256SUMS.txt) |
 | WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe) | [Description and guide](apps/wdui-durable-app-template/README.md) | [`D984C1C7...C472988C`](checksums/SHA256SUMS.txt) |
 
