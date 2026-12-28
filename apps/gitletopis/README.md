@@ -3,6 +3,7 @@
 * Current version: `1.0.0`
 * SHA-256: `9663800AEBDD6B50EAACBCA4DADEF16AF5C96CB2DDA5A8B961115F277554BA29`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
+* Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
 GitLetopis is a Windows WDUi application that creates encrypted, incremental
 backups of selected GitHub repositories. It keeps the backup password in
