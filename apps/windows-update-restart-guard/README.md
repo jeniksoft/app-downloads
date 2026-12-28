@@ -1,4 +1,6 @@
-# Windows Update Restart Guard 1.0.145
+# Windows Update Restart Guard
+
+* Verze: `1.0.146`
 
 ## Bezpečnostní oznámení
 
@@ -25,8 +27,8 @@ počítač nebo bezpečnostní produkt.
 
 ## Stažení
 
-* Setup: [WindowsUpdateRestartGuardSetup.exe](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe)
-* SHA-256: `F45B36E4DF8A6069262891C3C6481467D2CAC5CFB7FF26897723ABE796C90B64`
+* Setup: [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe)
+* SHA-256: `BE16F574C18F534A1DAC6DB8A9B376E9C97498FE1A831CE7FA9144804CF5A9FC`
 * Manifest: [update.json](update.json)
 
 ## Instalace a odinstalace
@@ -36,3 +38,7 @@ počítač nebo bezpečnostní produkt.
 3. Odinstalaci proveď přes Windows Nastavení → Aplikace → Nainstalované aplikace.
 
 Ani tato aplikace nenahrazuje Windows Security, Group Policy ani správu počítače.
+
+## Změny verze 1.0.146
+
+Sjednocen update dialog s Codex Task Boardem: kontrola aktualizace zobrazuje stav stahování, ověřuje stažený balíček a bezpečně hlásí výsledek.
