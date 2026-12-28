@@ -1,0 +1,169 @@
+name: Public artifact PR check
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-policy:
+    name: Validate public artifact contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate changed files, manifests, payloads, and checksums
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import zipfile
+
+          root = Path.cwd()
+          allowed = {
+              ".github/workflows/public-artifact-pr-check.yml",
+              "README.md",
+              "apps/README.md",
+              "apps/veracrypt-startup-mount/README.md",
+              "apps/veracrypt-startup-mount/checksums/SHA256SUMS.txt",
+              "apps/veracrypt-startup-mount/update-data.zip",
+              "apps/veracrypt-startup-mount/update.json",
+              "apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe",
+              "apps/windows-update-restart-guard/README.md",
+              "apps/windows-update-restart-guard/checksums/SHA256SUMS.txt",
+              "apps/windows-update-restart-guard/update-data.zip",
+              "apps/windows-update-restart-guard/update.json",
+              "apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe",
+              "checksums/SHA256SUMS.txt",
+          }
+          apps = {
+              "windows-update-restart-guard": {
+                  "setup": "WindowsUpdateRestartGuardSetup.exe",
+                  "manifest": "apps/windows-update-restart-guard/update.json",
+                  "data_zip": "apps/windows-update-restart-guard/update-data.zip",
+                  "app_checksums": "apps/windows-update-restart-guard/checksums/SHA256SUMS.txt",
+              },
+              "veracrypt-startup-mount": {
+                  "setup": "VeraCryptStartupMountSetup.exe",
+                  "manifest": "apps/veracrypt-startup-mount/update.json",
+                  "data_zip": "apps/veracrypt-startup-mount/update-data.zip",
+                  "app_checksums": "apps/veracrypt-startup-mount/checksums/SHA256SUMS.txt",
+              },
+          }
+          base = os.environ["BASE_SHA"]
+          head = os.environ["HEAD_SHA"]
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{base}...{head}"],
+              cwd=root,
+              text=True,
+          ).splitlines()
+          changed_set = set(changed)
+          if not changed_set:
+              raise SystemExit("The pull request has no changed files")
+          unexpected = sorted(changed_set - allowed)
+          if unexpected:
+              raise SystemExit("Files outside the public artifact scope: " + ", ".join(unexpected))
+          if not any(path.startswith("apps/") and "/update.json" in path for path in changed_set):
+              raise SystemExit("The check workflow must accompany an application manifest change")
+
+          def sha256(path: Path) -> str:
+              digest = hashlib.sha256()
+              with path.open("rb") as handle:
+                  for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              return digest.hexdigest().upper()
+
+          def checksum_file(path: Path) -> dict[str, str]:
+              result = {}
+              for raw_line in path.read_text(encoding="utf-8").splitlines():
+                  line = raw_line.strip()
+                  if not line or line.startswith("#"):
+                      continue
+                  parts = line.split()
+                  if len(parts) != 2 or len(parts[0]) != 64:
+                      raise SystemExit(f"Malformed checksum line in {path}: {raw_line!r}")
+                  result[parts[1].replace("\\", "/")] = parts[0].upper()
+              return result
+
+          root_checksums = checksum_file(root / "checksums/SHA256SUMS.txt")
+          for app_id, spec in apps.items():
+              manifest_path = root / spec["manifest"]
+              data_zip_path = root / spec["data_zip"]
+              setup_path = manifest_path.parent / spec["setup"]
+              app_checksums = checksum_file(root / spec["app_checksums"])
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              required = {
+                  "app_id", "name", "version", "release_url", "setup_url", "sha256",
+                  "changes_cs", "changes_en", "history", "app_version", "setup_version",
+                  "manifest_format", "data_zip_url", "data_zip_sha256", "data_zip_size",
+                  "data_zip_entry",
+              }
+              missing = sorted(required - manifest.keys())
+              if missing:
+                  raise SystemExit(f"{app_id}: missing manifest fields: {missing}")
+              if manifest["app_id"] != app_id:
+                  raise SystemExit(f"{app_id}: app_id does not match the directory")
+              if manifest["manifest_format"] != "compact-v1":
+                  raise SystemExit(f"{app_id}: unsupported manifest format")
+              if not isinstance(manifest["history"], list) or not manifest["history"]:
+                  raise SystemExit(f"{app_id}: history must be a non-empty list")
+              expected_setup_url = (
+                  "https://raw.githubusercontent.com/jeniksoft/app-downloads/main/"
+                  f"apps/{app_id}/{spec['setup']}"
+              )
+              expected_data_url = (
+                  "https://raw.githubusercontent.com/jeniksoft/app-downloads/main/"
+                  f"apps/{app_id}/update-data.zip"
+              )
+              if manifest["setup_url"] != expected_setup_url:
+                  raise SystemExit(f"{app_id}: setup_url is not the stable public raw URL")
+              if manifest["data_zip_url"] != expected_data_url:
+                  raise SystemExit(f"{app_id}: data_zip_url is not the stable public raw URL")
+              if manifest["data_zip_entry"] != "update-data.json":
+                  raise SystemExit(f"{app_id}: data_zip_entry must be update-data.json")
+
+              setup_hash = sha256(setup_path)
+              data_hash = sha256(data_zip_path)
+              if manifest["sha256"].upper() != setup_hash:
+                  raise SystemExit(f"{app_id}: setup hash does not match update.json")
+              if manifest["data_zip_sha256"].upper() != data_hash:
+                  raise SystemExit(f"{app_id}: update-data.zip hash does not match update.json")
+              if manifest["data_zip_size"] != data_zip_path.stat().st_size:
+                  raise SystemExit(f"{app_id}: update-data.zip size does not match update.json")
+              with zipfile.ZipFile(data_zip_path) as archive:
+                  names = set(archive.namelist())
+                  if manifest["data_zip_entry"] not in names:
+                      raise SystemExit(f"{app_id}: update-data.zip misses update-data.json")
+                  json.loads(archive.read(manifest["data_zip_entry"]).decode("utf-8"))
+
+              setup_name = f"apps/{app_id}/{spec['setup']}"
+              zip_name = f"apps/{app_id}/update-data.zip"
+              if app_checksums.get(spec["setup"]) != setup_hash:
+                  raise SystemExit(f"{app_id}: app checksum file has the wrong setup hash")
+              if app_checksums.get("update-data.zip") != data_hash:
+                  raise SystemExit(f"{app_id}: app checksum file has the wrong data ZIP hash")
+              if root_checksums.get(setup_name) != setup_hash:
+                  raise SystemExit(f"{app_id}: root checksum file has the wrong setup hash")
+              if root_checksums.get(zip_name) != data_hash:
+                  raise SystemExit(f"{app_id}: root checksum file has the wrong data ZIP hash")
+              print(f"validated {app_id} {manifest['version']} ({setup_hash[:12]}..., {data_hash[:12]}...)")
+
+          print(f"validated {len(changed_set)} changed files within the approved public artifact scope")
+          PY
