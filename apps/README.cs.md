@@ -25,11 +25,12 @@ GitHub nevybírá README podle jazyka operačního systému nebo prohlížeče. 
 
 | Aplikace | Verze | Setup / Balík | Dokumentace | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Codex VeraCrypt Startup Mount | 1.0.214 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Popis a návod](veracrypt-startup-mount/README.md) | [`CE58E09C...BA01C2A2`](../checksums/SHA256SUMS.txt) |
+| GitLetopis | 1.0.4 | [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe) | [Popis a návod](gitletopis/README.md) | [`9202DE2E...BEA689F7`](../checksums/SHA256SUMS.txt) |
+| Codex VeraCrypt Startup Mount | 1.0.223 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Popis a návod](veracrypt-startup-mount/README.md) | [`00CA6121...1E8635E4`](../checksums/SHA256SUMS.txt) |
 | Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Popis a návod](strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](../checksums/SHA256SUMS.txt) |
-| Windows Update Restart Guard | 1.0.145 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Incident a návod](windows-update-restart-guard/README.md) | [`F45B36E4...6C90B64`](../checksums/SHA256SUMS.txt) |
-| WDUi Framework SDK | 1.0.0 | [WduiFrameworkSdk-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSdk-1.0.0.zip) | [Popis a návod](wdui-framework/README.md) | [`25E88E95...76427CD1`](../checksums/SHA256SUMS.txt) |
-| WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe) | [Popis a návod](wdui-durable-app-template/README.md) | [`D984C1C7...C472988C`](../checksums/SHA256SUMS.txt) |
+| Windows Update Restart Guard | 1.0.149 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Incident a návod](windows-update-restart-guard/README.md) | [`2A8BE4DC...738E5DAC`](../checksums/SHA256SUMS.txt) |
+| WDUi Framework SDK | 1.0.0 | [WduiFrameworkSource-1.0.0.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-framework/WduiFrameworkSource-1.0.0.zip) | [Popis a návod](wdui-framework/README.md) | [`04EE1C56...35E6526F`](../checksums/SHA256SUMS.txt) |
+| WDUi Durable App Template | 1.0.41 | [WduiDurableAppTemplateSource-1.0.41.zip](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSource-1.0.41.zip) | [Popis a návod](wdui-durable-app-template/README.md) | [`5A948BF6...060A061B`](../checksums/SHA256SUMS.txt) |
 
 Tabulky zkracují SHA-256 kvůli čitelnosti. Plný hash je v app `update.json` a `checksums/SHA256SUMS.txt`.
 

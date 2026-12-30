@@ -56,6 +56,18 @@ jobs:
               "apps/windows-update-restart-guard/update-data.zip",
               "apps/windows-update-restart-guard/update.json",
               "apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe",
+              "apps/wdui-framework/README.md",
+              "apps/wdui-framework/checksums/SHA256SUMS.txt",
+              "apps/wdui-framework/update-data.zip",
+              "apps/wdui-framework/update.json",
+              "apps/wdui-framework/WduiFrameworkSource-1.0.0.zip",
+              "apps/wdui-durable-app-template/README.md",
+              "apps/wdui-durable-app-template/checksums/SHA256SUMS.txt",
+              "apps/wdui-durable-app-template/update-data.zip",
+              "apps/wdui-durable-app-template/update.json",
+              "apps/wdui-durable-app-template/WduiDurableAppTemplateSource-1.0.41.zip",
+              "apps/README.cs.md",
+              "README.cs.md",
               "checksums/SHA256SUMS.txt",
           }
           apps = {
@@ -76,6 +88,18 @@ jobs:
                   "manifest": "apps/gitletopis/update.json",
                   "data_zip": "apps/gitletopis/update-data.zip",
                   "app_checksums": "apps/gitletopis/checksums/SHA256SUMS.txt",
+              },
+          }
+          source_packages = {
+              "wdui-framework": {
+                  "package": "WduiFrameworkSource-1.0.0.zip",
+                  "manifest": "apps/wdui-framework/update.json",
+                  "checksums": "apps/wdui-framework/checksums/SHA256SUMS.txt",
+              },
+              "wdui-durable-app-template": {
+                  "package": "WduiDurableAppTemplateSource-1.0.41.zip",
+                  "manifest": "apps/wdui-durable-app-template/update.json",
+                  "checksums": "apps/wdui-durable-app-template/checksums/SHA256SUMS.txt",
               },
           }
           base = os.environ["BASE_SHA"]
@@ -175,6 +199,72 @@ jobs:
               if root_checksums.get(zip_name) != data_hash:
                   raise SystemExit(f"{app_id}: root checksum file has the wrong data ZIP hash")
               print(f"validated {app_id} {manifest['version']} ({setup_hash[:12]}..., {data_hash[:12]}...)")
+
+          for app_id, spec in source_packages.items():
+              manifest_path = root / spec["manifest"]
+              package_path = manifest_path.parent / spec["package"]
+              app_checksums = checksum_file(root / spec["checksums"])
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              required = {
+                  "app_id", "name", "version", "release_url", "artifact_kind",
+                  "package_url", "source_url", "setup_url", "sha256", "package_size",
+                  "changes_cs", "changes_en", "history", "manifest_format",
+                  "data_zip_url", "data_zip_sha256", "data_zip_size", "data_zip_entry",
+              }
+              missing = sorted(required - manifest.keys())
+              if missing:
+                  raise SystemExit(f"{app_id}: missing source manifest fields: {missing}")
+              if manifest["app_id"] != app_id or manifest["artifact_kind"] != "source":
+                  raise SystemExit(f"{app_id}: source manifest identity/artifact kind is invalid")
+              if manifest["manifest_format"] != "source-package-v1":
+                  raise SystemExit(f"{app_id}: unsupported source manifest format")
+              if not isinstance(manifest["history"], list) or not manifest["history"]:
+                  raise SystemExit(f"{app_id}: source history must be a non-empty list")
+              expected_package_url = (
+                  "https://raw.githubusercontent.com/jeniksoft/app-downloads/main/"
+                  f"apps/{app_id}/{spec['package']}"
+              )
+              expected_data_url = (
+                  "https://raw.githubusercontent.com/jeniksoft/app-downloads/main/"
+                  f"apps/{app_id}/update-data.zip"
+              )
+              if any(manifest[key] != expected_package_url for key in ("package_url", "source_url", "setup_url")):
+                  raise SystemExit(f"{app_id}: source package URLs are not stable public raw URLs")
+              if manifest["data_zip_url"] != expected_data_url:
+                  raise SystemExit(f"{app_id}: source data_zip_url is not the stable public raw URL")
+              package_hash = sha256(package_path)
+              if manifest["sha256"].upper() != package_hash:
+                  raise SystemExit(f"{app_id}: source package hash does not match update.json")
+              if manifest["package_size"] != package_path.stat().st_size:
+                  raise SystemExit(f"{app_id}: source package size does not match update.json")
+              with zipfile.ZipFile(package_path) as archive:
+                  forbidden = {
+                      name for name in archive.namelist()
+                      if Path(name).suffix.lower() in {".exe", ".dll", ".pdb", ".lib", ".obj", ".bin"}
+                  }
+                  if forbidden:
+                      raise SystemExit(f"{app_id}: source package contains binary payloads: {sorted(forbidden)[:5]}")
+              data_zip_path = manifest_path.parent / "update-data.zip"
+              data_hash = sha256(data_zip_path)
+              if manifest["data_zip_sha256"].upper() != data_hash:
+                  raise SystemExit(f"{app_id}: source update-data.zip hash does not match update.json")
+              if manifest["data_zip_size"] != data_zip_path.stat().st_size:
+                  raise SystemExit(f"{app_id}: source update-data.zip size does not match update.json")
+              with zipfile.ZipFile(data_zip_path) as archive:
+                  if manifest["data_zip_entry"] not in set(archive.namelist()):
+                      raise SystemExit(f"{app_id}: source update-data.zip misses update-data.json")
+                  json.loads(archive.read(manifest["data_zip_entry"]).decode("utf-8"))
+              if app_checksums.get(spec["package"]) != package_hash:
+                  raise SystemExit(f"{app_id}: source checksum file has the wrong package hash")
+              if app_checksums.get("update-data.zip") != data_hash:
+                  raise SystemExit(f"{app_id}: source checksum file has the wrong data ZIP hash")
+              package_name = f"apps/{app_id}/{spec['package']}"
+              data_name = f"apps/{app_id}/update-data.zip"
+              if root_checksums.get(package_name) != package_hash:
+                  raise SystemExit(f"{app_id}: root checksum file has the wrong source package hash")
+              if root_checksums.get(data_name) != data_hash:
+                  raise SystemExit(f"{app_id}: root checksum file has the wrong source data ZIP hash")
+              print(f"validated {app_id} source package ({package_hash[:12]}..., {data_hash[:12]}...)")
 
           print(f"validated {len(changed_set)} changed files within the approved public artifact scope")
           PY

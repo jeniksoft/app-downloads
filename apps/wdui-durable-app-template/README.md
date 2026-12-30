@@ -1,12 +1,19 @@
 # WDUi Durable App Template
 
+* Source package: [WduiDurableAppTemplateSource-1.0.41.zip](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSource-1.0.41.zip)
+* SHA-256: `5A948BF6E3060D2F5091D83E35B8EE4E74292733E7D465349EBFB4C3060A061B`
+* Update manifest: [update.json](update.json)
+
+# WDUi Durable App Template
+
 WDUi Durable App Template je referenční instalační kanál pro nativní C++/Win32 aplikace s WDUi, OOP strukturou, event tokem, callback hranicemi, update manifestem a běžným Windows setup lifecycle.
 
-## Stažení
+## Zdrojový balík
 
 * Verze: `1.0.41`
-* Setup: [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe)
-* SHA-256: `D984C1C783B7723753BAEB6139BB5D3706898489D855B551C5F91D6BC472988C`
+* Tento veřejný balík obsahuje aktuální zdrojový kód šablony a WDUi bez binárek a tajemství.
+* Zdrojový balík: [WduiDurableAppTemplateSource-1.0.41.zip](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSource-1.0.41.zip)
+* SHA-256: `5A948BF6E3060D2F5091D83E35B8EE4E74292733E7D465349EBFB4C3060A061B`
 * Update manifest pro aplikaci: [update.json](update.json)
 
 ## Co Aplikace Dělá
@@ -16,16 +23,7 @@ WDUi Durable App Template je referenční instalační kanál pro nativní C++/W
 * používá setup tok s instalací, opravou, odinstalací a historií změn
 * slouží jako runtime smoke kanál pro durable app šablonu
 
-## Instalace
+## Použití zdrojů
 
-1. Stáhni [WduiDurableAppTemplateSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/wdui-durable-app-template/WduiDurableAppTemplateSetup.exe).
-2. Spusť setup.
-3. Dokonči instalaci podle dialogu.
+Balík je určený k lokálnímu sestavení a kontrole šablony; neobsahuje instalační EXE.
 
-## Aktualizace
-
-Aplikace umí kontrolovat veřejný [update.json](update.json) manifest a zobrazit historii změn v dialogu `O aplikaci`.
-
-## Odinstalace
-
-Použij Windows Nastavení > Aplikace > Nainstalované aplikace > WDUi Durable App Template > Odinstalovat.

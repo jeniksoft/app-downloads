@@ -4,9 +4,9 @@ Malá Windows tray utilita pro lokální mount jednoho nebo více VeraCrypt svaz
 
 ## Stažení
 
-* Verze: `1.0.222`
+* Verze: `1.0.223`
 * Setup: [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe)
-* SHA-256: `8F577F029AC6EB3075A596435F5F099CED5C7D1ADDA6A838427BAAF5B039456E`
+* SHA-256: `00CA6121AFD3FD6CC67AFBB2205558C4F69E6F7BD4C39E921D143FC81E8635E4`
 * Update manifest: [update.json](update.json)
 
 ## Co Aplikace Dělá
@@ -71,4 +71,8 @@ Instalační oprava po ověření verze ruší pouze přesná čekající smazá
 ## Změny verze 1.0.214
 
 Instalační oprava po ověření verze ruší pouze přesná čekající smazání souborů VeraCrypt Startup Mount, aby je Windows při dalším restartu neodstranil.
+
+## Změny verze 1.0.223
+
+Sjednocená barevná paleta tlačítek titulku podle Restart Guardu; opravené mapování jednotky a update dialog.
 
