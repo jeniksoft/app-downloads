@@ -1,7 +1,7 @@
 # GitLetopis
 
-* Current version: `1.0.2`
-* SHA-256: `89B88C93D372A26FB3B3ACBF3C1BBE29690D62B7612568AACBA5D14D33413945`
+* Current version: `1.0.3`
+* SHA-256: `8F60485A6DBA1729385BFB4EA750B126C4E84330B8836580CF9627BBE0EE6690`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
 * Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
@@ -46,6 +46,7 @@ user.
 For source, issue tracking, and the complete development history, use the
 GitLetopis project repository rather than this public download channel.
 
-## Changes in version 1.0.2
+## Changes in version 1.0.3
 
-The installer now uses Program Files, creates the Jeniksoft Start menu entry, and offers optional launch after installation.
+Fixes close-to-tray behavior and publishes version 1.0.3.
+
