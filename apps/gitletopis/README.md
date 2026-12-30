@@ -1,7 +1,7 @@
 # GitLetopis
 
-* Current version: `1.0.0`
-* SHA-256: `9663800AEBDD6B50EAACBCA4DADEF16AF5C96CB2DDA5A8B961115F277554BA29`
+* Current version: `1.0.1`
+* SHA-256: `51B301AFCE9B05C9263FCCE83C1BDB1BB147BF6CB3296A07F8734913EDDE48ED`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
 * Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
@@ -41,6 +41,6 @@ user.
 For source, issue tracking, and the complete development history, use the
 GitLetopis project repository rather than this public download channel.
 
-## Changes in version 1.0.0
+## Changes in version 1.0.1
 
-First public release: repository backups, encrypted incremental archives, and WDUi updates.
+Corrected template-compliant WDUi installer and updater; version 1.0.1.
