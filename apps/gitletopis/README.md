@@ -1,7 +1,7 @@
 # GitLetopis
 
-* Current version: `1.0.3`
-* SHA-256: `8F60485A6DBA1729385BFB4EA750B126C4E84330B8836580CF9627BBE0EE6690`
+* Current version: `1.0.4`
+* SHA-256: `FE12E19D1AAC8FA549A841B6FF1188837E53100F47A4E2E2F7EC1F3A1885C8D4`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
 * Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
@@ -46,7 +46,7 @@ user.
 For source, issue tracking, and the complete development history, use the
 GitLetopis project repository rather than this public download channel.
 
-## Changes in version 1.0.3
+## Changes in version 1.0.4
 
-Fixes close-to-tray behavior and publishes version 1.0.3.
+Fix clickable chrome regions, skeuomorphic guide arrows, reliable GitHub CLI detection, and preserved update-icon colours.
 
