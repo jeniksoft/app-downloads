@@ -25,7 +25,7 @@ GitHub does not choose a README based on the operating-system or browser languag
 
 | Application | Version | Setup / Package | Documentation | SHA-256 |
 | --- | --- | --- | --- | --- |
-| GitLetopis | 1.0.2 | [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe) | [Description and guide](gitletopis/README.md) | [`89B88C93...33413945`](../checksums/SHA256SUMS.txt) |
+| GitLetopis | 1.0.3 | [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe) | [Description and guide](gitletopis/README.md) | [`8F60485A...E0EE6690`](../checksums/SHA256SUMS.txt) |
 | Codex VeraCrypt Startup Mount | 1.0.222 | [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe) | [Description and guide](veracrypt-startup-mount/README.md) | [`8F577F02...B039456E`](../checksums/SHA256SUMS.txt) |
 | Strategic Nexus Companion | 0.16.0 | [StrategicNexusCompanionSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/strategic-nexus-companion/StrategicNexusCompanionSetup.exe) | [Description and guide](strategic-nexus-companion/README.md) | [`5AC5E5AB...239C8EB0`](../checksums/SHA256SUMS.txt) |
 | Windows Update Restart Guard | 1.0.149 | [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe) | [Security incident and guide](windows-update-restart-guard/README.md) | [`0223CDCD...9263818A`](../checksums/SHA256SUMS.txt) |
