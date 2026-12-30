@@ -2,27 +2,20 @@
 
 WDUi je proprietární C++/Win32 UI framework od Jeniksoft pro skinovatelné nativní Windows aplikace.
 
-## Stažení
+## Zdrojový balík
 
 * Verze: 1.0.0
-* Balík: [WduiFrameworkSdk-1.0.0.zip](WduiFrameworkSdk-1.0.0.zip)
-* SHA-256: 25E88E95BF13C6AEC749508962DEFBA60535B04C9459F56E112A2AE376427CD1
-* Velikost: 39038488 bytes
+* Tento veřejný balík obsahuje aktuální zdrojový kód WDUi bez binárek a tajemství.
+* Zdrojový balík: [WduiFrameworkSource-1.0.0.zip](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/wdui-framework/WduiFrameworkSource-1.0.0.zip)
+* SHA-256: `814544D2C487730762C174D1E6D1B3B2690BFFBB307446DC1156A07C501ECD6E`
+* Velikost: 1783350 bytes
 * Manifest: [update.json](update.json)
 
-## Co balík obsahuje
+## Obsah zdrojového balíku
 
-* veřejné hlavičky include\wdui\*.h
-* hotovou MSVC x64 statickou knihovnu lib\x64\wdui.lib
-* binární demo bin\wdui_demo.exe
-* výchozí JSON skiny a app-local fonty včetně licencí
-* otevřený ukázkový zdroj examples\minimal_app.cpp
-* návod k build/link/runtime assets
-
-Balík záměrně neobsahuje zdrojové .cpp soubory WDUi knihovny. Demo ve složce
-bin má vlastní skins a fonts vedle EXE, takže příkaz
-bin\wdui_demo.exe --build-info-smoke --require-runtime-skins po rozbalení
-ověří stejný runtime skin pack jako aplikace.
+* veřejné hlavičky a aktuální implementační `.cpp` soubory WDUi
+* vzorky, testy, buildové skripty, defaultní skiny a zdrojovou dokumentaci
+* žádné binární buildy, zdrojové repozitářové metadata ani tajné soubory
 
 ## Licence
 
