@@ -1,7 +1,7 @@
 # GitLetopis
 
 * Current version: `1.0.4`
-* SHA-256: `FE12E19D1AAC8FA549A841B6FF1188837E53100F47A4E2E2F7EC1F3A1885C8D4`
+* SHA-256: `9202DE2E14E3BA4C715037F43B9A87D7BE407685BF3BAC52314B6218BEA689F7`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
 * Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
@@ -48,5 +48,5 @@ GitLetopis project repository rather than this public download channel.
 
 ## Changes in version 1.0.4
 
-Fix clickable chrome regions, skeuomorphic guide arrows, reliable GitHub CLI detection, and preserved update-icon colours.
+Unified caption-button state palette matching Restart Guard; build and tests 10/10.
 

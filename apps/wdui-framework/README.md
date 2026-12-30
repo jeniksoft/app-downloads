@@ -1,5 +1,11 @@
 # WDUi Framework SDK
 
+* Source package: [WduiFrameworkSource-1.0.0.zip](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/wdui-framework/WduiFrameworkSource-1.0.0.zip)
+* SHA-256: `04EE1C56B11271FA7E7270B9D9958760EDEFC34F1AC900D41689CED735E6526F`
+* Update manifest: [update.json](update.json)
+
+# WDUi Framework SDK
+
 WDUi je proprietární C++/Win32 UI framework od Jeniksoft pro skinovatelné nativní Windows aplikace.
 
 ## Zdrojový balík
@@ -7,8 +13,8 @@ WDUi je proprietární C++/Win32 UI framework od Jeniksoft pro skinovatelné nat
 * Verze: 1.0.0
 * Tento veřejný balík obsahuje aktuální zdrojový kód WDUi bez binárek a tajemství.
 * Zdrojový balík: [WduiFrameworkSource-1.0.0.zip](https://raw.githubusercontent.com/jeniksoft/app-downloads/main/apps/wdui-framework/WduiFrameworkSource-1.0.0.zip)
-* SHA-256: `814544D2C487730762C174D1E6D1B3B2690BFFBB307446DC1156A07C501ECD6E`
-* Velikost: 1783350 bytes
+* SHA-256: `04EE1C56B11271FA7E7270B9D9958760EDEFC34F1AC900D41689CED735E6526F`
+* Velikost: 1791239 bytes
 * Manifest: [update.json](update.json)
 
 ## Obsah zdrojového balíku

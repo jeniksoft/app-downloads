@@ -28,7 +28,7 @@ počítač nebo bezpečnostní produkt.
 ## Stažení
 
 * Setup: [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe)
-* SHA-256: `0223CDCDC282DE7C7125927D0BA2F7F68208DFCD6E121D506F0694C59263818A`
+* SHA-256: `2A8BE4DCDF89884C3121179A38F5EC265767B78AD71D29988F6A9ED8738E5DAC`
 * Manifest: [update.json](update.json)
 
 ## Instalace a odinstalace
@@ -58,4 +58,8 @@ Opraven ramecek setupu podle WDUi a znovu zapnuta overena aktualizace; smoke tes
 ## Změny verze 1.0.149
 
 Opravené rámečky setupu a oznamovacích dialogů: WDUi chrome i popupy používají stejnou geometrii bez posunu kontur.
+
+## Změny verze 1.0.149
+
+Sjednocená barevná paleta tlačítek titulku podle Restart Guardu; opravený setup a bezpečnější update tok.
 
