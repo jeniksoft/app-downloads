@@ -46,6 +46,11 @@ jobs:
               "apps/veracrypt-startup-mount/update-data.zip",
               "apps/veracrypt-startup-mount/update.json",
               "apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe",
+              "apps/gitletopis/README.md",
+              "apps/gitletopis/checksums/SHA256SUMS.txt",
+              "apps/gitletopis/update-data.zip",
+              "apps/gitletopis/update.json",
+              "apps/gitletopis/GitLetopisSetup.exe",
               "apps/windows-update-restart-guard/README.md",
               "apps/windows-update-restart-guard/checksums/SHA256SUMS.txt",
               "apps/windows-update-restart-guard/update-data.zip",
@@ -65,6 +70,12 @@ jobs:
                   "manifest": "apps/veracrypt-startup-mount/update.json",
                   "data_zip": "apps/veracrypt-startup-mount/update-data.zip",
                   "app_checksums": "apps/veracrypt-startup-mount/checksums/SHA256SUMS.txt",
+              },
+              "gitletopis": {
+                  "setup": "GitLetopisSetup.exe",
+                  "manifest": "apps/gitletopis/update.json",
+                  "data_zip": "apps/gitletopis/update-data.zip",
+                  "app_checksums": "apps/gitletopis/checksums/SHA256SUMS.txt",
               },
           }
           base = os.environ["BASE_SHA"]
