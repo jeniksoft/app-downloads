@@ -1,6 +1,6 @@
 # Windows Update Restart Guard
 
-* Verze: `1.0.148`
+* Verze: `1.0.149`
 
 ## Bezpečnostní oznámení
 
@@ -28,7 +28,7 @@ počítač nebo bezpečnostní produkt.
 ## Stažení
 
 * Setup: [WindowsUpdateRestartGuardSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/windows-update-restart-guard/WindowsUpdateRestartGuardSetup.exe)
-* SHA-256: `B9DCDB9DF2AE4D3C228605A41F3C713445AAE82046DE0F808DB26D26FA6CAAE9`
+* SHA-256: `0223CDCDC282DE7C7125927D0BA2F7F68208DFCD6E121D506F0694C59263818A`
 * Manifest: [update.json](update.json)
 
 ## Instalace a odinstalace
@@ -54,4 +54,8 @@ Sjednoceny update ikony s Task Boardem a presunuty do stejneho praveho dolniho r
 ## Změny verze 1.0.148
 
 Opraven ramecek setupu podle WDUi a znovu zapnuta overena aktualizace; smoke test overuje manifest, stazeni a SHA-256.
+
+## Změny verze 1.0.149
+
+Opravené rámečky setupu a oznamovacích dialogů: WDUi chrome i popupy používají stejnou geometrii bez posunu kontur.
 
