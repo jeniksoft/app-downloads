@@ -4,9 +4,9 @@ Malá Windows tray utilita pro lokální mount jednoho nebo více VeraCrypt svaz
 
 ## Stažení
 
-* Verze: `1.0.223`
+* Verze: `1.0.224`
 * Setup: [VeraCryptStartupMountSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/veracrypt-startup-mount/VeraCryptStartupMountSetup.exe)
-* SHA-256: `00CA6121AFD3FD6CC67AFBB2205558C4F69E6F7BD4C39E921D143FC81E8635E4`
+* SHA-256: `B4893C5F04715A74F3E78A233D808B24973228DA14FE6E3AFC4E702655DBD4FE`
 * Update manifest: [update.json](update.json)
 
 ## Co Aplikace Dělá
@@ -60,9 +60,9 @@ Od verze `1.0.2` má appka i společný durable WDUi headless probe `VeraCryptSt
 
 Od verze `1.0.1` má appka srovnaný veřejný ADPU manifestový základ: build používá jednu runtime verzi z `VERSION`, setup se publikuje do ADPU, Start Menu se uklízí pod `Jeniksoft` a v menu `O aplikaci` lze otevřít historii změn z veřejného `update.json`.
 
-## Změny verze 1.0.222
+## Změny verze 1.0.224
 
-Sjednocen update dialog s Codex Task Boardem: kontrola aktualizace zobrazuje stav stahování, ověřuje stažený balíček a bezpečně hlásí výsledek.
+Instalátor má opravené zarovnání obsahu do rámečku.
 
 ## Změny verze 1.0.214
 
