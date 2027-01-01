@@ -1,7 +1,7 @@
 # GitLetopis
 
-* Current version: `1.0.4`
-* SHA-256: `9202DE2E14E3BA4C715037F43B9A87D7BE407685BF3BAC52314B6218BEA689F7`
+* Current version: `1.0.5`
+* SHA-256: `4406775BD5DEF8E04C1DA7091483F9E1A460E12E7A70C52C531B58ADFEEC374F`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
 * Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
@@ -46,7 +46,7 @@ user.
 For source, issue tracking, and the complete development history, use the
 GitLetopis project repository rather than this public download channel.
 
-## Changes in version 1.0.4
+## Changes in version 1.0.5
 
-Unified caption-button state palette matching Restart Guard; build and tests 10/10.
+The new home screen separates accounts and backup plans. Plan settings use a toggle and apply changes explicitly. Corrects the window frame, guide and installer registration.
 
