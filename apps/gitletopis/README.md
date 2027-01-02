@@ -1,7 +1,7 @@
 # GitLetopis
 
-* Current version: `1.0.6`
-* SHA-256: `C7884AB0E6963F6611542CF3853E0F78F5A5AF98777F112409E80046EDCDC3B4`
+* Current version: `1.1.1`
+* SHA-256: `4CFC5E226521C2B3B6F0B2E0CDBA0F973C30427731E6ED576468A7F0EA759DF0`
 * Setup: [GitLetopisSetup.exe](https://github.com/jeniksoft/app-downloads/raw/main/apps/gitletopis/GitLetopisSetup.exe)
 * Public channel: [app-downloads / GitLetopis](https://github.com/jeniksoft/app-downloads/tree/main/apps/gitletopis)
 
@@ -46,7 +46,7 @@ user.
 For source, issue tracking, and the complete development history, use the
 GitLetopis project repository rather than this public download channel.
 
-## Changes in version 1.0.6
+## Changes in version 1.1.1
 
-The backup overview now shows archive counts and locations. Window sizing, settings layout, buttons and installer frames have been corrected.
+Each plan uses one encrypted 7z archive. Removed repositories stay excluded until you include them again. Older backups can be migrated.
 
